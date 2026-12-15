@@ -130,28 +130,46 @@
                     </div>
                 </div>
 
-                <!-- Indicador de Sincronização + Botão Baixar App -->
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" onclick="openFirebaseConfigModal()" title="Configurar Firebase & GitHub Pages (Backup 50 dias)" class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 transition-colors active:scale-95">
-                        <i data-lucide="database" class="w-3 h-3"></i>
-                        <span class="hidden xs:inline">Firebase</span>
-                    </button>
-                    <button type="button" onclick="openSheetsConfigModal()" title="Configurar Planilha Google" class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors active:scale-95">
-                        <i data-lucide="sheet" class="w-3 h-3"></i>
-                        <span class="hidden xs:inline">Planilha</span>
-                    </button>
-                    <button type="button" onclick="copyShareableAppLink()" title="Copiar link para enviar no WhatsApp dos gerentes" class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition-colors active:scale-95">
-                        <i data-lucide="link" class="w-3 h-3"></i>
-                        <span class="hidden xs:inline">Link</span>
-                    </button>
-                    <button type="button" onclick="downloadStandaloneApp()" title="Baixar arquivo index.html pronto para GitHub Pages" class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 text-white transition-colors active:scale-95">
-                        <i data-lucide="download" class="w-3 h-3"></i>
-                        <span class="hidden xs:inline">index.html</span>
-                    </button>
-                    <span id="cloud-status-badge" class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold px-2 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 transition-colors">
+                <!-- Indicador de Sincronização + Menu Discreto de Configurações -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button type="button" onclick="forceCloudSyncNow()" id="cloud-status-badge" title="Toque para sincronizar agora com a nuvem" class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 transition-colors active:scale-95">
                         <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                         <span id="cloud-status-text">Conectando...</span>
-                    </span>
+                    </button>
+
+                    <div class="relative">
+                        <button type="button" onclick="toggleSettingsMenu(event)" title="Configurações, Nuvem e Exportação" class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors active:scale-95">
+                            <i data-lucide="settings" class="w-4 h-4"></i>
+                        </button>
+                        <div id="settings-dropdown" class="hidden absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-50 text-xs">
+                            <div class="px-3.5 py-2 border-b border-slate-100">
+                                <span class="font-extrabold text-slate-900 block">Nuvem & Publicação</span>
+                                <span class="text-[11px] text-slate-500">Projeto: checklist-gerencial-53811</span>
+                            </div>
+                            <button type="button" onclick="closeSettingsMenu(); forceCloudSyncNow()" class="w-full px-3.5 py-2.5 text-left hover:bg-slate-50 flex items-center gap-2.5 font-semibold text-slate-700">
+                                <i data-lucide="refresh-cw" class="w-4 h-4 text-sky-600"></i>
+                                <span>Forçar Sincronização Agora</span>
+                            </button>
+                            <button type="button" onclick="closeSettingsMenu(); openFirebaseConfigModal()" class="w-full px-3.5 py-2.5 text-left hover:bg-slate-50 flex items-center gap-2.5 font-semibold text-slate-700">
+                                <i data-lucide="database" class="w-4 h-4 text-orange-600"></i>
+                                <span>Firebase & Backup 50 dias</span>
+                            </button>
+                            <button type="button" onclick="closeSettingsMenu(); openSheetsConfigModal()" class="w-full px-3.5 py-2.5 text-left hover:bg-slate-50 flex items-center gap-2.5 font-semibold text-slate-700">
+                                <i data-lucide="sheet" class="w-4 h-4 text-emerald-600"></i>
+                                <span>Conectar Planilha Google</span>
+                            </button>
+                            <button type="button" onclick="closeSettingsMenu(); copyShareableAppLink()" class="w-full px-3.5 py-2.5 text-left hover:bg-slate-50 flex items-center gap-2.5 font-semibold text-slate-700">
+                                <i data-lucide="link" class="w-4 h-4 text-amber-600"></i>
+                                <span>Copiar Link do App</span>
+                            </button>
+                            <div class="border-t border-slate-100 mt-1 pt-1">
+                                <button type="button" onclick="closeSettingsMenu(); downloadStandaloneApp()" class="w-full px-3.5 py-2.5 text-left hover:bg-slate-50 flex items-center gap-2.5 font-bold text-slate-900">
+                                    <i data-lucide="download" class="w-4 h-4 text-slate-800"></i>
+                                    <span>Baixar index.html (GitHub)</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -297,22 +315,27 @@
 
                     <!-- Barra de Ferramentas Rápidas -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-2">
-                        <div class="grid grid-cols-2 sm:flex items-center gap-2">
-                            <button type="button" onclick="markAllRemainingOk()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition-colors active:scale-95 min-h-[42px]">
+                        <div class="grid grid-cols-3 sm:flex items-center gap-2">
+                            <button type="button" onclick="markAllRemainingOk()" class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition-colors active:scale-95 min-h-[42px]">
                                 <i data-lucide="check-check" class="w-4 h-4 shrink-0"></i>
                                 <span>Restantes OK</span>
                             </button>
-                            <button type="button" onclick="confirmResetCurrent()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold transition-colors active:scale-95 min-h-[42px]">
+                            <button type="button" onclick="toggleCompactMode()" id="btn-compact-mode" class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold transition-colors active:scale-95 min-h-[42px]">
+                                <i data-lucide="zap" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span id="compact-mode-label">Ronda Rápida</span>
+                            </button>
+                            <button type="button" onclick="confirmResetCurrent()" class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold transition-colors active:scale-95 min-h-[42px]">
                                 <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 shrink-0"></i>
-                                <span>Limpar Tudo</span>
+                                <span>Limpar</span>
                             </button>
                         </div>
 
                         <!-- Filtro Rápido de Visualização -->
-                        <div class="grid grid-cols-3 sm:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs">
-                            <button onclick="setItemFilter('all')" id="filter-all" class="px-2.5 py-2 sm:py-1 rounded-lg font-bold bg-white text-slate-800 shadow-xs text-center">Todos</button>
-                            <button onclick="setItemFilter('unanswered')" id="filter-unanswered" class="px-2.5 py-2 sm:py-1 rounded-lg font-semibold text-slate-600 hover:text-slate-900 text-center">Faltam</button>
-                            <button onclick="setItemFilter('nc')" id="filter-nc" class="px-2.5 py-2 sm:py-1 rounded-lg font-semibold text-slate-600 hover:text-rose-700 text-center">Pendências</button>
+                        <div class="grid grid-cols-4 sm:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs">
+                            <button onclick="setItemFilter('all')" id="filter-all" class="px-2 py-2 sm:py-1 rounded-lg font-bold bg-white text-slate-800 shadow-xs text-center">Todos</button>
+                            <button onclick="setItemFilter('unanswered')" id="filter-unanswered" class="px-2 py-2 sm:py-1 rounded-lg font-semibold text-slate-600 hover:text-slate-900 text-center">Faltam</button>
+                            <button onclick="setItemFilter('critical')" id="filter-critical" class="px-2 py-2 sm:py-1 rounded-lg font-semibold text-amber-700 hover:text-amber-900 text-center">Críticos</button>
+                            <button onclick="setItemFilter('nc')" id="filter-nc" class="px-2 py-2 sm:py-1 rounded-lg font-semibold text-slate-600 hover:text-rose-700 text-center">Pend.</button>
                         </div>
                     </div>
                 </div>
@@ -383,6 +406,10 @@
                         <p class="text-[11px] text-slate-500 mt-0.5">Retenção automática dos últimos <strong>50 dias</strong> no banco de dados. Exporte backup antes da expiração.</p>
                     </div>
                     <div class="grid grid-cols-3 sm:flex items-center gap-2">
+                        <button onclick="forceCloudSyncNow()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-xs transition-colors min-h-[40px]">
+                            <i data-lucide="refresh-cw" class="w-4 h-4 shrink-0"></i>
+                            <span>Sincronizar</span>
+                        </button>
                         <button onclick="exportBackupJSON()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition-colors min-h-[40px]">
                             <i data-lucide="archive" class="w-4 h-4 shrink-0"></i>
                             <span>Backup 50d</span>
@@ -390,10 +417,6 @@
                         <button onclick="exportToCSV()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors min-h-[40px]">
                             <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0"></i>
                             <span>Excel / CSV</span>
-                        </button>
-                        <button onclick="printFilteredReport()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-xs transition-colors min-h-[40px]">
-                            <i data-lucide="printer" class="w-4 h-4 shrink-0"></i>
-                            <span>PDF</span>
                         </button>
                     </div>
                 </div>
@@ -684,28 +707,44 @@ function doPost(e) {
                                 Limpar
                             </button>
                             <button type="button" onclick="saveFirebaseConfigFromUI()" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shadow-xs transition-colors">
-                                Salvar & Conectar Firebase
+                                Salvar Firebase
                             </button>
                         </div>
                     </div>
-                </div>
-
-                <!-- Passo a Passo GitHub Pages + Firebase -->
-                <div class="space-y-2 text-slate-700">
-                    <h4 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider">2. Como publicar no GitHub Pages + Firebase (Grátis):</h4>
-                    <ol class="list-decimal pl-5 space-y-1.5 text-xs leading-relaxed">
-                        <li>Acesse <strong>console.firebase.google.com</strong>, crie um projeto gratuito, ative <strong>Authentication &gt; Anônimo</strong> e <strong>Firestore Database</strong>.</li>
-                        <li>Em <em>Configurações do Projeto &gt; Seus aplicativos (Web)</em>, copie o <code>firebaseConfig</code>, cole acima e clique em <strong>Salvar &amp; Conectar Firebase</strong>.</li>
-                        <li>Clique no botão preto <strong>index.html</strong> no cabeçalho para baixar o arquivo pronto com suas chaves já gravadas dentro dele.</li>
-                        <li>Crie um repositório público no <strong>github.com</strong> (ex: <code>checklists-viracopos</code>), envie o arquivo <code>index.html</code> e ative <strong>Settings &gt; Pages &gt; Branch: main</strong>.</li>
-                        <li>Seu site ficará online em <code>https://seu-usuario.github.io/checklists-viracopos/</code> sincronizando todos os celulares em tempo real com retenção de 50 dias!</li>
-                    </ol>
                 </div>
             </div>
 
             <div class="px-4 sm:px-5 pt-3 safe-bottom bg-slate-50 border-t border-slate-200 flex justify-end">
                 <button onclick="closeFirebaseConfigModal()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100 min-h-[42px]">
                     Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE SUCESSO PÓS-SALVAMENTO (ENVIO RÁPIDO WHATSAPP) -->
+    <div id="success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 no-print">
+        <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">Plantão Salvo com Sucesso!</h3>
+                    <p id="success-modal-subtitle" class="text-xs text-slate-500 mt-0.5">Sincronizado e disponível no histórico gerencial.</p>
+                </div>
+            </div>
+
+            <div id="success-summary-box" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700 whitespace-pre-line max-h-48 overflow-y-auto"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 safe-bottom">
+                <button type="button" id="success-whatsapp-direct-btn" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs sm:text-sm shadow-sm active:scale-95 transition-all min-h-[46px]">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Enviar no WhatsApp</span>
+                </button>
+                <button type="button" onclick="closeSuccessModalAndGoHistory()" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm active:scale-95 transition-all min-h-[46px]">
+                    <i data-lucide="history" class="w-4 h-4"></i>
+                    <span>Ver no Histórico</span>
                 </button>
             </div>
         </div>
@@ -724,14 +763,12 @@ function doPost(e) {
     <!-- ÁREA EXCLUSIVA PARA IMPRESSÃO / PDF LIMPO -->
     <div id="print-area" class="hidden print-only p-6"></div>
 
-    <!-- FIREBASE & LÓGICA HÍBRIDA (NUVEM + LOCAL STORAGE OFFLINE/EXTERNO) -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, addDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+    <!-- =========================================================================
+         SCRIPT 1: MOTOR DA INTERFACE & PERGUNTAS (RENDERIZAÇÃO IMEDIATA E GARANTIDA)
+         ========================================================================= -->
+    <script>
         // =========================================================================
-        // 1. BASE DE DADOS COMPLETA DOS 3 CHECKLISTS (TRANSCRIÇÃO FIEL)
+        // 1. BASE DE DADOS COMPLETA DOS 3 CHECKLISTS (AGRUPADA POR SETOR + RONDA RÁPIDA)
         // =========================================================================
         const CHECKLIST_TEMPLATES = {
             abertura: {
@@ -743,38 +780,43 @@ function doPost(e) {
                 badgeBg: 'bg-sky-100 text-sky-800 border-sky-200',
                 sections: [
                     {
-                        name: 'ÁREA ADMINISTRATIVA',
+                        name: 'GESTÃO & ADMINISTRATIVO',
                         items: [
-                            { num: 1, text: 'As ocorrências do plantão passado foram verificadas e analisadas de forma a contribuir para as melhorias serem realizadas.' },
-                            { num: 2, text: 'Realizar conferências dos caixas e fundo de caixas.' },
-                            { num: 3, text: 'Acompanhar os recebimentos de mercadoria.' },
-                            { num: 4, text: 'Efetuar os lançamentos e a sincronização das notas fiscais.' },
-                            { num: 5, text: 'Realizar os pedidos do dia conforme projeção de vendas, com margem de segurança de um dia.' },
-                            { num: 6, text: 'Fazer reunião pré-plantão, informar as metas e objetivo do plantão e as metas de vendas dos caixas. Motivar, informar, ouvir e reconhecer (duração 10 minutos).' },
-                            { num: 7, text: 'Preencher o plano de chão com os treinamentos (inicial e reforço) limpeza e preventivas, o preenchimento deve ser realizado com 24 horas de antecedência.' }
+                            { num: 1, short: 'Ocorrências do plantão anterior', text: 'As ocorrências do plantão passado foram verificadas e analisadas de forma a contribuir para as melhorias serem realizadas.' },
+                            { num: 2, short: 'Conferência de caixas e fundo', text: 'Realizar conferências dos caixas e fundo de caixas.' },
+                            { num: 3, short: 'Recebimento de mercadorias', text: 'Acompanhar os recebimentos de mercadoria.' },
+                            { num: 4, short: 'Lançamento e sincronização de NFs', text: 'Efetuar os lançamentos e a sincronização das notas fiscais.' },
+                            { num: 5, short: 'Pedidos do dia (projeção + 1 dia)', text: 'Realizar os pedidos do dia conforme projeção de vendas, com margem de segurança de um dia.' },
+                            { num: 6, short: 'Reunião pré-plantão (10 min)', text: 'Fazer reunião pré-plantão, informar as metas e objetivo do plantão e as metas de vendas dos caixas. Motivar, informar, ouvir e reconhecer (duração 10 minutos).' },
+                            { num: 7, short: 'Plano de chão (24h antecedência)', text: 'Preencher o plano de chão com os treinamentos (inicial e reforço) limpeza e preventivas, o preenchimento deve ser realizado com 24 horas de antecedência.' }
                         ]
                     },
                     {
-                        name: 'ÁREA DE SERVIÇO',
+                        name: 'FRENTE DE LOJA, SALÃO & MARKETING',
                         items: [
-                            { num: 8, text: 'Visão do cliente (frente de loja) encontra-se devidamente limpa, sem resíduos e demais sujidades no chão e balcão/área dos caixas, bem como todas as lâmpadas e fachada estão funcionando.' },
-                            { num: 9, text: 'Os cardápios estão adequados e em quantidade suficiente para o movimento.' },
-                            { num: 10, text: 'Letreiro e vitrine infantil estão ligados e com exposição dos brindes vigentes.' },
-                            { num: 11, text: 'Os materiais de marketing estão expostos conforme orientação do trade book: cardápio, banner ou placa de PS, cardápio lousa, topo de monitor, display de acompanhamentos, backlight, display de balcão, faixa de balcão e frente de caixa.' },
-                            { num: 12, text: 'Photo board limpo, ligado e funcionando corretamente (ligar 30 minutos antes).' },
-                            { num: 13, text: 'O salão encontra-se limpo e organizado, com displays e cadeiras limpas e alinhadas.' },
-                            { num: 14, text: 'Pagers estão ligados, carregados e funcionando adequadamente.' },
-                            { num: 15, text: 'Existem comandas de pedidos disponíveis para operação ou tablet (papa fila) carregado, caso seja necessário.' },
-                            { num: 16, text: 'Os funcionários em operação estão suficientes e posicionados nas respectivas áreas com uniforme completo e uma boa apresentação pessoal.' },
-                            { num: 17, text: 'Não existem faltas nem atrasos para o plantão. Certificar.' },
-                            { num: 18, text: 'Todos os caixas estão ligados, abertos e com as impressoras testadas e abastecidas para a operação, bem como existem bobinas de papel em estoque caso necessite para reposição.' },
-                            { num: 19, text: 'Todos os caixas estão com troco suficiente para o movimento.' },
-                            { num: 20, text: 'As pias de assepsia estão em bom estado de conservação e funcionamento, limpas e abastecidas com sabonete neutro bactericida, papel toalha não reciclado descartável e álcool gel 70% para a operação.' },
-                            { num: 21, text: 'Os equipamentos estão ligados e em perfeito estado de conservação, limpeza e funcionamento, bem como abastecidos de acordo com a projeção de vendas para a operação (máquinas de sorvete, máquina de café e suco, dispenser de gelo, post mix, refrigerador de bebidas e micro-ondas).' },
-                            { num: 22, text: 'Área do balcão encontra-se limpa e sem resíduos, abastecida com quantidade suficiente de talheres e bandejas limpas e sanitizadas, com lâminas, guardanapos, sachês, descartáveis (copos, tampas, colheres) acompanhamentos (toppings) e sobremesas necessários para a operação.' },
-                            { num: 23, text: 'A geladeira de bebidas está ligada, limpa e abastecida com todos os produtos sanitizados e expostos de modo organizado e segundo o PVPS (Primeiro que vence é o primeiro que sai).' },
-                            { num: 24, text: 'As geladeiras e freezers de apoio encontram-se devidamente abastecidos com os produtos de reposição para a operação (sobremesas e bebidas).' },
-                            { num: 25, text: 'O passador de pratos encontra-se livre para a liberação dos pratos.' }
+                            { num: 8, short: 'Frente de loja, chão e fachada', text: 'Visão do cliente (frente de loja) encontra-se devidamente limpa, sem resíduos e demais sujidades no chão e balcão/área dos caixas, bem como todas as lâmpadas e fachada estão funcionando.' },
+                            { num: 9, short: 'Cardápios suficientes', text: 'Os cardápios estão adequados e em quantidade suficiente para o movimento.' },
+                            { num: 10, short: 'Letreiro e vitrine infantil', text: 'Letreiro e vitrine infantil estão ligados e com exposição dos brindes vigentes.' },
+                            { num: 11, short: 'Materiais de marketing (Trade Book)', text: 'Os materiais de marketing estão expostos conforme orientação do trade book: cardápio, banner ou placa de PS, cardápio lousa, topo de monitor, display de acompanhamentos, backlight, display de balcão, faixa de balcão e frente de caixa.' },
+                            { num: 12, short: 'Photo board ligado (30 min antes)', text: 'Photo board limpo, ligado e funcionando corretamente (ligar 30 minutos antes).' },
+                            { num: 13, short: 'Salão limpo e cadeiras alinhadas', text: 'O salão encontra-se limpo e organizado, com displays e cadeiras limpas e alinhadas.' },
+                            { num: 14, short: 'Pagers carregados e testados', text: 'Pagers estão ligados, carregados e funcionando adequadamente.' },
+                            { num: 15, short: 'Comandas ou tablet papa-fila', text: 'Existem comandas de pedidos disponíveis para operação ou tablet (papa fila) carregado, caso seja necessário.' }
+                        ]
+                    },
+                    {
+                        name: 'EQUIPE, CAIXAS & EQUIPAMENTOS DE SERVIÇO',
+                        items: [
+                            { num: 16, short: 'Equipe posicionada e uniformizada', text: 'Os funcionários em operação estão suficientes e posicionados nas respectivas áreas com uniforme completo e uma boa apresentação pessoal.' },
+                            { num: 17, short: 'Controle de faltas e atrasos', text: 'Não existem faltas nem atrasos para o plantão. Certificar.' },
+                            { num: 18, short: 'Caixas, impressoras e bobinas', text: 'Todos os caixas estão ligados, abertos e com as impressoras testadas e abastecidas para a operação, bem como existem bobinas de papel em estoque caso necessite para reposição.' },
+                            { num: 19, short: 'Fundo de troco nos caixas', text: 'Todos os caixas estão com troco suficiente para o movimento.' },
+                            { num: 20, critical: true, short: 'Pias de assepsia abastecidas', text: 'As pias de assepsia estão em bom estado de conservação e funcionamento, limpas e abastecidas com sabonete neutro bactericida, papel toalha não reciclado descartável e álcool gel 70% para a operação.' },
+                            { num: 21, short: 'Máquinas de serviço ligadas', text: 'Os equipamentos estão ligados e em perfeito estado de conservação, limpeza e funcionamento, bem como abastecidos de acordo com a projeção de vendas para a operação (máquinas de sorvete, máquina de café e suco, dispenser de gelo, post mix, refrigerador de bebidas e micro-ondas).' },
+                            { num: 22, short: 'Balcão, talheres, bandejas e toppings', text: 'Área do balcão encontra-se limpa e sem resíduos, abastecida com quantidade suficiente de talheres e bandejas limpas e sanitizadas, com lâminas, guardanapos, sachês, descartáveis (copos, tampas, colheres) acompanhamentos (toppings) e sobremesas necessários para a operação.' },
+                            { num: 23, critical: true, short: 'Geladeira de bebidas (PVPS)', text: 'A geladeira de bebidas está ligada, limpa e abastecida com todos os produtos sanitizados e expostos de modo organizado e segundo o PVPS (Primeiro que vence é o primeiro que sai).' },
+                            { num: 24, short: 'Freezers e geladeiras de apoio', text: 'As geladeiras e freezers de apoio encontram-se devidamente abastecidos com os produtos de reposição para a operação (sobremesas e bebidas).' },
+                            { num: 25, short: 'Passador de pratos livre', text: 'O passador de pratos encontra-se livre para a liberação dos pratos.' }
                         ]
                     }
                 ]
@@ -788,30 +830,40 @@ function doPost(e) {
                 badgeBg: 'bg-teal-100 text-teal-800 border-teal-200',
                 sections: [
                     {
-                        name: 'ÁREA DE QUALIDADE',
+                        name: 'SEGURANÇA ALIMENTAR, TEMPERATURAS & VALIDADES',
                         items: [
-                            { num: 1, text: "EPI'S e Uniforme: Utilização de EPI'S e Uniformes adequados (sapato de segurança, luvas e avental)." },
-                            { num: 2, text: 'Manual de boas práticas e pop é aplicado no restaurante.' },
-                            { num: 3, text: 'O restaurante possui receituário e tabela de validade atualizado.' },
-                            { num: 4, text: 'Área de preparação da cozinha encontra-se organizada com as paredes e chão limpos, secos e sem resíduos.' },
-                            { num: 5, text: 'Produtos abertos com validade secundária preenchida corretamente.' },
-                            { num: 6, text: 'Todos os utensílios estão disponíveis para o preparo das receitas (balança, bowls, colheres, jarras etc.).' },
-                            { num: 7, text: 'Os equipamentos encontram-se ligados e funcionando corretamente: banho-maria, chapa, grelhador, fritadeira, meat freezer, freezers, refrigeradores, micro-ondas, toaster e estufas.' },
-                            { num: 8, text: 'A pista fria encontra-se ligada na temperatura ideal 1°C a 4°C e abastecida, com a validade marcada corretamente.' },
-                            { num: 9, text: 'A aparência dos produtos está dentro do padrão Giraffas.' },
-                            { num: 10, text: 'Está sendo realizado o preenchimento correto das planilhas de BPF (equipamentos, recebimento de mercadorias, produtos frios e quentes, flv, superfícies e ações corretivas).' },
-                            { num: 11, text: 'A linha de produção encontra-se abastecida e com os utensílios limpos e quantidades necessária: tigelas padrão, pinças, conchas, pratos ovais e redondo, bowls, embalagem e descartáveis.' },
-                            { num: 12, text: 'Estufas de carne com 100 ml de água, o abastecimento da estufa de proteínas em quantidades reais para a garantia de vida secundária (Venda X Produção) assim evitar os desperdícios.' },
-                            { num: 13, text: 'Verificar nível da água do banho-maria e se necessário ajustar.' },
-                            { num: 14, text: 'Os abastecimentos das áreas frias e quentes estão em quantidades reais para a garantia de vida secundária (venda x produção).' },
-                            { num: 15, text: 'O gaveteiro de carne encontra-se ligado na temperatura ideal de 1°C a 4°C e com todas as validades atualizadas de acordo com a reposição e descarte realizado.' },
-                            { num: 16, text: 'Todos os produtos abertos (não perecíveis - secos e perecíveis - refrigerados/congelados) estão devidamente armazenados e protegidos com etiqueta padrão com validade preenchida.' },
-                            { num: 17, text: 'As câmaras frias e refrigeradores estão organizados, limpos e funcionando adequadamente (refrigeradores de 1 a 4°C e congeladores entre -12°C a -18°C) segundo layout de organização.' },
-                            { num: 18, text: 'Todos os produtos em degelo estão em sacos individuais de primeiro uso e com etiqueta padrão de validade preenchida e estão nas quantidades adequadas.' },
-                            { num: 19, text: 'Todos os utensílios encontram-se devidamente lavados, sanitizados e organizados.' },
-                            { num: 20, text: 'Todas as bancadas de inox estão limpas e sanitizadas com álcool 70%.' },
-                            { num: 21, text: 'O piso encontra-se limpo e sem resíduos de alimentos ou sujidades.' },
-                            { num: 22, text: 'Todas as lixeiras estão com sacos de lixo vazios, sem resíduos do mesmo no chão.' }
+                            { num: 1, critical: true, short: "EPI's e uniformes adequados", text: "EPI'S e Uniforme: Utilização de EPI'S e Uniformes adequados (sapato de segurança, luvas e avental)." },
+                            { num: 5, critical: true, short: 'Validade secundária preenchida', text: 'Produtos abertos com validade secundária preenchida corretamente.' },
+                            { num: 8, critical: true, hasTemp: true, tempPlaceholder: 'Ex: 3°C', short: 'Temperatura pista fria (1°C a 4°C)', text: 'A pista fria encontra-se ligada na temperatura ideal 1°C a 4°C e abastecida, com a validade marcada corretamente.' },
+                            { num: 10, critical: true, short: 'Planilhas de BPF preenchidas', text: 'Está sendo realizado o preenchimento correto das planilhas de BPF (equipamentos, recebimento de mercadorias, produtos frios e quentes, flv, superfícies e ações corretivas).' },
+                            { num: 15, critical: true, hasTemp: true, tempPlaceholder: 'Ex: 2°C', short: 'Gaveteiro de carne (1°C a 4°C)', text: 'O gaveteiro de carne encontra-se ligado na temperatura ideal de 1°C a 4°C e com todas as validades atualizadas de acordo com a reposição e descarte realizado.' },
+                            { num: 16, critical: true, short: 'Etiquetas em secos e refrigerados', text: 'Todos os produtos abertos (não perecíveis - secos e perecíveis - refrigerados/congelados) estão devidamente armazenados e protegidos com etiqueta padrão com validade preenchida.' },
+                            { num: 17, critical: true, hasTemp: true, tempPlaceholder: 'Ref: 3°C / Cong: -15°C', short: 'Câmaras frias (1 a 4°C / -12 a -18°C)', text: 'As câmaras frias e refrigeradores estão organizados, limpos e funcionando adequadamente (refrigeradores de 1 a 4°C e congeladores entre -12°C a -18°C) segundo layout de organização.' },
+                            { num: 18, critical: true, short: 'Degelo em sacos 1º uso etiquetados', text: 'Todos os produtos em degelo estão em sacos individuais de primeiro uso e com etiqueta padrão de validade preenchida e estão nas quantidades adequadas.' }
+                        ]
+                    },
+                    {
+                        name: 'EQUIPAMENTOS & LINHA DE PRODUÇÃO',
+                        items: [
+                            { num: 2, short: 'Manual de Boas Práticas e POP', text: 'Manual de boas práticas e pop é aplicado no restaurante.' },
+                            { num: 3, short: 'Receituário e tabela de validade', text: 'O restaurante possui receituário e tabela de validade atualizado.' },
+                            { num: 6, short: 'Utensílios de preparo disponíveis', text: 'Todos os utensílios estão disponíveis para o preparo das receitas (balança, bowls, colheres, jarras etc.).' },
+                            { num: 7, short: 'Equipamentos quentes e frios ligados', text: 'Os equipamentos encontram-se ligados e funcionando corretamente: banho-maria, chapa, grelhador, fritadeira, meat freezer, freezers, refrigeradores, micro-ondas, toaster e estufas.' },
+                            { num: 9, short: 'Aparência dos produtos no padrão', text: 'A aparência dos produtos está dentro do padrão Giraffas.' },
+                            { num: 11, short: 'Linha de produção abastecida', text: 'A linha de produção encontra-se abastecida e com os utensílios limpos e quantidades necessária: tigelas padrão, pinças, conchas, pratos ovais e redondo, bowls, embalagem e descartáveis.' },
+                            { num: 12, short: 'Estufas de carne (100ml água / Venda x Prod)', text: 'Estufas de carne com 100 ml de água, o abastecimento da estufa de proteínas em quantidades reais para a garantia de vida secundária (Venda X Produção) assim evitar os desperdícios.' },
+                            { num: 13, short: 'Nível de água do banho-maria', text: 'Verificar nível da água do banho-maria e se necessário ajustar.' },
+                            { num: 14, short: 'Abastecimento quente/frio sem excesso', text: 'Os abastecimentos das áreas frias e quentes estão em quantidades reais para a garantia de vida secundária (venda x produção).' }
+                        ]
+                    },
+                    {
+                        name: 'HIGIENE, SANITIZAÇÃO & LIMPEZA',
+                        items: [
+                            { num: 4, short: 'Preparação limpa e seca', text: 'Área de preparação da cozinha encontra-se organizada com as paredes e chão limpos, secos e sem resíduos.' },
+                            { num: 19, short: 'Utensílios lavados e sanitizados', text: 'Todos os utensílios encontram-se devidamente lavados, sanitizados e organizados.' },
+                            { num: 20, short: 'Bancadas de inox (álcool 70%)', text: 'Todas as bancadas de inox estão limpas e sanitizadas com álcool 70%.' },
+                            { num: 21, short: 'Piso da cozinha limpo', text: 'O piso encontra-se limpo e sem resíduos de alimentos ou sujidades.' },
+                            { num: 22, short: 'Lixeiras com sacos vazios', text: 'Todas as lixeiras estão com sacos de lixo vazios, sem resíduos do mesmo no chão.' }
                         ]
                     }
                 ]
@@ -825,34 +877,44 @@ function doPost(e) {
                 badgeBg: 'bg-orange-100 text-orange-800 border-orange-200',
                 sections: [
                     {
-                        name: 'ÁREA DE QUALIDADE',
+                        name: 'HIGIENIZAÇÃO DE EQUIPAMENTOS & COZINHA',
                         items: [
-                            { num: 1, text: 'Todos os equipamentos encontram-se limpos, sem resíduos e desligados (banho-maria, micro-ondas, fogão, chapa, fritadeira, grelha, toaster, estufas). Com exceção das fritadeiras que deve estar desligada e será higienizada na abertura.' },
-                            { num: 2, text: 'Todas as bancadas de inox foram lavadas com água e detergente neutro, secas com papel toalha não reciclado descartável e sanitizadas com álcool 70%.' },
-                            { num: 3, text: 'Área de produção encontra-se devidamente higienizada com o fogão limpo e desligado.' },
-                            { num: 4, text: 'Todos os utensílios encontram-se limpo, higienizado e organizados.' },
-                            { num: 5, text: 'Foi realizado a limpeza das coifas e filtros.' },
-                            { num: 6, text: 'Todas as tábuas de corte (branca, verde, vermelha e amarela) encontram-se limpas e sobre o suporte de tábuas.' },
-                            { num: 7, text: 'Área de lavagem de pratos encontra-se limpa e organizada, bem como a máquina de lavar desligada e sem sujidades ou louças pendentes.' },
-                            { num: 8, text: 'A linha de produção encontra-se devidamente higienizada com o banho-maria e as estufas de carnes desligados, limpos e sem resíduos, com as cubas posicionadas nos respectivos locais, mantendo a organização.' },
-                            { num: 9, text: 'Os utensílios para operação (pratos, conchas e ramequins) e descartáveis protegidos por sacos de primeiro uso.' },
-                            { num: 10, text: 'As pistas frias encontram-se devidamente limpas, sem resíduos e higienizadas.' },
-                            { num: 11, text: 'Área de chapa encontra-se devidamente higienizada com a chapa e as grelhas limpas e desligadas.' },
-                            { num: 12, text: 'Área de frituras encontra-se com a estufa de frituras desmontada, desligada e suas peças devidamente higienizadas, bem como as fritadeiras desligadas.' },
-                            { num: 13, text: 'Foi realizado o controle de qualidade da gordura das fritadeiras com a fita de medição para o próximo plantão realizar a troca, caso seja necessário e realizar anotação no BPF.' },
-                            { num: 14, text: 'Todos os produtos (não perecíveis - secos e perecíveis - refrigerados/congelados) estão devidamente armazenados e protegidos com etiqueta padrão com validade preenchida.' },
-                            { num: 15, text: 'Os produtos fora de validade do dia, bem como vencidos foram devidamente descartados.' },
-                            { num: 16, text: 'Área de estoque encontra-se limpa e organizada, conforme PVPS (Primeiro que entra é o primeiro que sai).' },
-                            { num: 17, text: 'Área de estoque, geladeiras e freezers estão fechados.' },
-                            { num: 18, text: 'As câmaras frias, refrigeradores e freezers estão organizados, limpos e funcionando adequadamente (refrigeradores 1 a 4°C e congeladores entre -12°C a -18°C).' },
-                            { num: 19, text: 'Todos os produtos armazenados em câmaras frias e geladeiras/congeladores encontram-se organizados por categoria, as embalagens abertas estão devidamente protegidas e com etiquetas padrão de validade.' },
-                            { num: 20, text: 'A caixa de gordura encontra-se limpa e protegida.' },
-                            { num: 21, text: 'Todas as lixeiras estão vazias e com sacos de lixo vazios.' },
-                            { num: 22, text: 'O gás está desligado e água está fechada conforme orientação técnica da loja.' },
-                            { num: 23, text: 'Corredor técnico de abastecimento encontra-se organizado, limpo e desobstruído de caixas, engradados, sacos de lixo ou containers.' },
-                            { num: 24, text: 'O piso encontra-se limpo e sem resíduos de alimentos ou sujidades.' },
-                            { num: 25, text: 'Os produtos em degelo estão na quantidade necessária para o próximo dia.' },
-                            { num: 26, text: 'DEGELO: Verificar se o degelo das proteínas IQF foi realizado corretamente, sob refrigeração (1°C a 4°C) por 12h, e separado uma das outras para evitar contaminação cruzada (carnes bovinas, aves e suínas). Utilize sempre a etiqueta de identificação totalmente preenchida com a validade pós-degelo até 24h no refrigerador e 12h no gaveteiro.' }
+                            { num: 1, short: 'Equipamentos limpos e desligados', text: 'Todos os equipamentos encontram-se limpos, sem resíduos e desligados (banho-maria, micro-ondas, fogão, chapa, fritadeira, grelha, toaster, estufas). Com exceção das fritadeiras que deve estar desligada e será higienizada na abertura.' },
+                            { num: 2, short: 'Bancadas lavadas e sanitizadas (70%)', text: 'Todas as bancadas de inox foram lavadas com água e detergente neutro, secas com papel toalha não reciclado descartável e sanitizadas com álcool 70%.' },
+                            { num: 3, short: 'Produção e fogão limpos/desligados', text: 'Área de produção encontra-se devidamente higienizada com o fogão limpo e desligado.' },
+                            { num: 4, short: 'Utensílios higienizados e organizados', text: 'Todos os utensílios encontram-se limpo, higienizado e organizados.' },
+                            { num: 5, short: 'Limpeza de coifas e filtros', text: 'Foi realizado a limpeza das coifas e filtros.' },
+                            { num: 6, short: 'Tábuas de corte limpas no suporte', text: 'Todas as tábuas de corte (branca, verde, vermelha e amarela) encontram-se limpas e sobre o suporte de tábuas.' },
+                            { num: 7, short: 'Lavagem de pratos e máquina desligada', text: 'Área de lavagem de pratos encontra-se limpa e organizada, bem como a máquina de lavar desligada e sem sujidades ou louças pendentes.' },
+                            { num: 8, short: 'Linha, banho-maria e estufas limpos', text: 'A linha de produção encontra-se devidamente higienizada com o banho-maria e as estufas de carnes desligados, limpos e sem resíduos, com as cubas posicionadas nos respectivos locais, mantendo a organização.' },
+                            { num: 9, short: 'Utensílios protegidos (saco 1º uso)', text: 'Os utensílios para operação (pratos, conchas e ramequins) e descartáveis protegidos por sacos de primeiro uso.' },
+                            { num: 10, short: 'Pistas frias limpas e higienizadas', text: 'As pistas frias encontram-se devidamente limpas, sem resíduos e higienizadas.' },
+                            { num: 11, short: 'Chapa e grelhas limpas e desligadas', text: 'Área de chapa encontra-se devidamente higienizada com a chapa e as grelhas limpas e desligadas.' },
+                            { num: 12, short: 'Frituras desmontada e fritadeiras off', text: 'Área de frituras encontra-se com a estufa de frituras desmontada, desligada e suas peças devidamente higienizadas, bem como as fritadeiras desligadas.' },
+                            { num: 13, critical: true, short: 'Teste de gordura (fita + anotação BPF)', text: 'Foi realizado o controle de qualidade da gordura das fritadeiras com a fita de medição para o próximo plantão realizar a troca, caso seja necessário e realizar anotação no BPF.' }
+                        ]
+                    },
+                    {
+                        name: 'ESTOQUE, CÂMARAS, VALIDADES & DEGELO IQF',
+                        items: [
+                            { num: 14, critical: true, short: 'Produtos armazenados com etiqueta', text: 'Todos os produtos (não perecíveis - secos e perecíveis - refrigerados/congelados) estão devidamente armazenados e protegidos com etiqueta padrão com validade preenchida.' },
+                            { num: 15, critical: true, short: 'Descarte de produtos vencidos do dia', text: 'Os produtos fora de validade do dia, bem como vencidos foram devidamente descartados.' },
+                            { num: 16, short: 'Estoque organizado (PVPS)', text: 'Área de estoque encontra-se limpa e organizada, conforme PVPS (Primeiro que entra é o primeiro que sai).' },
+                            { num: 17, short: 'Estoque, geladeiras e freezers fechados', text: 'Área de estoque, geladeiras e freezers estão fechados.' },
+                            { num: 18, critical: true, hasTemp: true, tempPlaceholder: 'Ref: 3°C / Cong: -15°C', short: 'Temperaturas câmaras e freezers', text: 'As câmaras frias, refrigeradores e freezers estão organizados, limpos e funcionando adequadamente (refrigeradores 1 a 4°C e congeladores entre -12°C a -18°C).' },
+                            { num: 19, critical: true, short: 'Organização por categoria + etiquetas', text: 'Todos os produtos armazenados em câmaras frias e geladeiras/congeladores encontram-se organizados por categoria, as embalagens abertas estão devidamente protegidas e com etiquetas padrão de validade.' },
+                            { num: 25, short: 'Quantidade de degelo para amanhã', text: 'Os produtos em degelo estão na quantidade necessária para o próximo dia.' },
+                            { num: 26, critical: true, short: 'DEGELO IQF (12h / separado / etiqueta)', text: 'DEGELO: Verificar se o degelo das proteínas IQF foi realizado corretamente, sob refrigeração (1°C a 4°C) por 12h, e separado uma das outras para evitar contaminação cruzada (carnes bovinas, aves e suínas). Utilize sempre a etiqueta de identificação totalmente preenchida com a validade pós-degelo até 24h no refrigerador e 12h no gaveteiro.' }
+                        ]
+                    },
+                    {
+                        name: 'SEGURANÇA, GÁS, ÁGUA & LIMPEZA FINAL',
+                        items: [
+                            { num: 20, short: 'Caixa de gordura limpa e protegida', text: 'A caixa de gordura encontra-se limpa e protegida.' },
+                            { num: 21, short: 'Lixeiras vazias com sacos limpos', text: 'Todas as lixeiras estão vazias e com sacos de lixo vazios.' },
+                            { num: 22, critical: true, short: 'GÁS DESLIGADO e ÁGUA FECHADA', text: 'O gás está desligado e água está fechada conforme orientação técnica da loja.' },
+                            { num: 23, short: 'Corredor técnico desobstruído', text: 'Corredor técnico de abastecimento encontra-se organizado, limpo e desobstruído de caixas, engradados, sacos de lixo ou containers.' },
+                            { num: 24, short: 'Piso limpo e sem resíduos', text: 'O piso encontra-se limpo e sem resíduos de alimentos ou sujidades.' }
                         ]
                     }
                 ]
@@ -860,17 +922,20 @@ function doPost(e) {
         };
 
         const KNOWN_MANAGERS = [
-            "Danilo de Queiros Silva",
-            "Maria Madalena Lopes",
-            "Maria Gesilane Santos Souza",
-            "Wenderson dos Santos Garcia"
+            'Danilo de Queiros Silva',
+            'Maria Madalena Lopes',
+            'Maria Gesilane Santos Souza',
+            'Wenderson dos Santos Garcia'
         ];
 
-        // =========================================================================
-        // 2. CONFIGURAÇÃO FIREBASE + FALLBACK LOCAL (MULTI-DISPOSITIVO)
-        // =========================================================================
-        // Configuração oficial do projeto Firebase embutida automaticamente:
-        const EXTERNAL_FIREBASE_CONFIG = {
+        const STORAGE_DRAFT_KEY = 'giraffas_viracopos_draft_v3';
+        const STORAGE_RECORDS_KEY = 'giraffas_viracopos_records_v3';
+        const STORAGE_SHEETS_URL_KEY = 'giraffas_viracopos_sheets_url_v1';
+        const STORAGE_CUSTOM_FB_KEY = 'giraffas_viracopos_custom_firebase_v1';
+        const RETENTION_DAYS = 50;
+        const SHARED_UNIT_ID = 'giraffas-viracopos-prod';
+
+        const DEFAULT_FIREBASE_CONFIG = {
             apiKey: "AIzaSyCZuk1kQHBsGsaVE3axLCv_zYElMm-IILM",
             authDomain: "checklist-gerencial-53811.firebaseapp.com",
             projectId: "checklist-gerencial-53811",
@@ -880,64 +945,28 @@ function doPost(e) {
             measurementId: "G-BQ3TT1TR65"
         };
 
-        const RETENTION_DAYS = 50;
-        const LOCAL_FIREBASE_CFG_KEY = 'giraffas_viracopos_firebase_cfg_v1';
-
-        // Caminho único fixo para que computador, celular e GitHub Pages compartilhem exatamente o mesmo banco!
-        const SHARED_UNIT_ID = 'giraffas-viracopos-prod';
-
-        function resolveFirebaseConfig() {
+        function getActiveFirebaseConfig() {
             try {
-                const savedCfg = localStorage.getItem(LOCAL_FIREBASE_CFG_KEY);
-                if (savedCfg) return JSON.parse(savedCfg);
-            } catch (e) {
-                console.warn('Configuração Firebase salva inválida:', e);
+                const customRaw = localStorage.getItem(STORAGE_CUSTOM_FB_KEY);
+                if (customRaw) {
+                    const parsed = JSON.parse(customRaw);
+                    if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+                }
+            } catch (e) {}
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                try { return JSON.parse(__firebase_config); } catch (e) {}
             }
-            return EXTERNAL_FIREBASE_CONFIG;
+            return DEFAULT_FIREBASE_CONFIG;
         }
 
-        const firebaseConfig = resolveFirebaseConfig();
-
-        // Cole aqui a URL do seu Google Apps Script (/exec) se quiser deixá-la fixa no arquivo baixado:
-        const DEFAULT_GOOGLE_SHEETS_URL = "";
-        const LOCAL_SHEETS_URL_KEY = 'giraffas_viracopos_sheets_url_v1';
-
-        const LOCAL_DRAFT_KEY = 'giraffas_viracopos_draft_v2';
-        const LOCAL_RECORDS_KEY = 'giraffas_viracopos_records_v2';
-
-        let app = null;
-        let auth = null;
-        let db = null;
-        let currentUser = null;
-        let isCloudReady = false;
-        let hasPurgedExpired = false;
         let currentType = 'abertura';
         let currentItemFilter = 'all';
-
-        function createEmptyShiftDraft() {
-            return {
-                date: getLocalDateISO(),
-                manager1: '',
-                manager2: '',
-                generalNotes: '',
-                answers: {},
-                notes: {}
-            };
-        }
-
-        let draftState = {
-            abertura: createEmptyShiftDraft(),
-            passagem: createEmptyShiftDraft(),
-            fechamento: createEmptyShiftDraft()
-        };
-
+        let isCompactMode = false;
         let savedRecords = [];
         let draftSyncTimer = null;
         let activeNoteTimers = {};
+        let lastSavedRecordForModal = null;
 
-        // =========================================================================
-        // 3. UTILITÁRIOS DE DATA, STORAGE LOCAL & STATUS DA CONEXÃO
-        // =========================================================================
         function getLocalDateISO() {
             const now = new Date();
             const offset = now.getTimezoneOffset();
@@ -947,308 +976,1501 @@ function doPost(e) {
 
         function formatDateBR(isoDate) {
             if (!isoDate) return '-';
-            const [y, m, d] = isoDate.split('-');
-            return `${d}/${m}/${y}`;
+            const parts = String(isoDate).split('-');
+            if (parts.length !== 3) return isoDate;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
         }
 
-        function loadLocalBackup() {
-            try {
-                const rawDraft = localStorage.getItem(LOCAL_DRAFT_KEY);
-                if (rawDraft) {
-                    const parsed = JSON.parse(rawDraft);
-                    ['abertura', 'passagem', 'fechamento'].forEach(k => {
-                        if (parsed[k]) {
-                            draftState[k] = { ...createEmptyShiftDraft(), ...parsed[k] };
-                        }
-                    });
-                }
-                const rawRecords = localStorage.getItem(LOCAL_RECORDS_KEY);
-                if (rawRecords) {
-                    savedRecords = JSON.parse(rawRecords) || [];
-                }
-            } catch (e) {
-                console.warn('Falha ao ler armazenamento local:', e);
-            }
+        function createEmptyShiftDraft() {
+            return {
+                date: getLocalDateISO(),
+                manager1: '',
+                manager2: '',
+                generalNotes: '',
+                answers: {},
+                notes: {},
+                temps: {}
+            };
         }
 
-        function saveLocalBackup() {
-            try {
-                localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(draftState));
-                localStorage.setItem(LOCAL_RECORDS_KEY, JSON.stringify(savedRecords));
-            } catch (e) {
-                console.warn('Falha ao salvar armazenamento local:', e);
-            }
-        }
+        let draftState = {
+            abertura: createEmptyShiftDraft(),
+            passagem: createEmptyShiftDraft(),
+            fechamento: createEmptyShiftDraft()
+        };
 
-        function setCloudStatus(status, customLabel = null) {
+        function setCloudStatus(mode, label) {
             const badge = document.getElementById('cloud-status-badge');
             const dot = document.getElementById('cloud-status-dot');
             const text = document.getElementById('cloud-status-text');
             if (!badge || !dot || !text) return;
 
-            if (status === 'connected') {
-                badge.className = 'inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 transition-colors';
+            if (mode === 'connected') {
+                badge.className = 'inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 transition-colors active:scale-95';
                 dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-                text.textContent = customLabel || 'Firebase 50d';
-            } else if (status === 'local') {
-                badge.className = 'inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold px-2 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 transition-colors';
-                dot.className = 'w-2 h-2 rounded-full bg-sky-500';
-                text.textContent = customLabel || 'Local (50d)';
-            } else if (status === 'syncing') {
-                badge.className = 'inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold px-2 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 transition-colors';
+                text.textContent = label || 'Firebase 50d';
+            } else if (mode === 'syncing') {
+                badge.className = 'inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 transition-colors active:scale-95';
                 dot.className = 'w-2 h-2 rounded-full bg-sky-500 animate-ping';
-                text.textContent = customLabel || 'Salvando...';
+                text.textContent = label || 'Sincronizando...';
+            } else if (mode === 'local') {
+                badge.className = 'inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 transition-colors active:scale-95';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+                text.textContent = label || 'Local (50d)';
             } else {
-                badge.className = 'inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold px-2 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 transition-colors';
+                badge.className = 'inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 transition-colors active:scale-95';
                 dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-                text.textContent = customLabel || 'Conectando...';
+                text.textContent = label || 'Conectando...';
             }
         }
 
-        // =========================================================================
-        // 4. INICIALIZAÇÃO DO FIREBASE + POLÍTICA DE BACKUP/RETENÇÃO DE 50 DIAS
-        // =========================================================================
-        function isRecordOlderThan50Days(rec) {
-            const cutoffMs = Date.now() - (RETENTION_DAYS * 24 * 60 * 60 * 1000);
-            const refTime = rec.createdAt
-                ? new Date(rec.createdAt).getTime()
-                : (rec.date ? new Date(rec.date + 'T12:00:00').getTime() : Date.now());
-            return !isNaN(refTime) && refTime < cutoffMs;
+        function isWithin50Days(rec) {
+            const refDateStr = rec.createdAt || (rec.date ? rec.date + 'T12:00:00Z' : null);
+            if (!refDateStr) return true;
+            const recTime = new Date(refDateStr).getTime();
+            if (isNaN(recTime)) return true;
+            const cutoff = Date.now() - (RETENTION_DAYS * 24 * 60 * 60 * 1000);
+            return recTime >= cutoff;
         }
 
-        async function enforce50DaysRetentionPolicy(recordsList) {
-            const expired = recordsList.filter(isRecordOlderThan50Days);
-            if (expired.length === 0) return recordsList;
+        function saveLocalBackup() {
+            try {
+                localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(draftState));
+                localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(savedRecords.filter(isWithin50Days)));
+            } catch (e) {}
+        }
 
-            const valid = recordsList.filter(r => !isRecordOlderThan50Days(r));
-            savedRecords = valid;
-            saveLocalBackup();
-
-            if (!hasPurgedExpired && isCloudReady && currentUser && db) {
-                hasPurgedExpired = true;
-                for (const oldRec of expired) {
-                    if (oldRec.docId) {
-                        try {
-                            const oldRef = doc(db, 'artifacts', SHARED_UNIT_ID, 'public', 'data', 'checklists_viracopos_records', oldRec.docId);
-                            await deleteDoc(oldRef);
-                        } catch (e) {
-                            console.warn('Erro ao limpar registro expirado (>50 dias):', e);
+        function loadLocalBackup() {
+            try {
+                const rawDraft = localStorage.getItem(STORAGE_DRAFT_KEY);
+                if (rawDraft) {
+                    const parsed = JSON.parse(rawDraft);
+                    ['abertura', 'passagem', 'fechamento'].forEach(k => {
+                        if (parsed[k]) {
+                            draftState[k] = {
+                                ...createEmptyShiftDraft(),
+                                ...parsed[k],
+                                answers: parsed[k].answers || {},
+                                notes: parsed[k].notes || {},
+                                temps: parsed[k].temps || {}
+                            };
                         }
+                    });
+                }
+                const rawRecords = localStorage.getItem(STORAGE_RECORDS_KEY);
+                if (rawRecords) {
+                    const parsedRecs = JSON.parse(rawRecords);
+                    if (Array.isArray(parsedRecs)) {
+                        savedRecords = parsedRecs.filter(isWithin50Days);
                     }
                 }
-            }
-            return valid;
+            } catch (e) {}
         }
 
-        function openFirebaseConfigModal() {
-            const textarea = document.getElementById('input-firebase-json');
-            if (textarea && firebaseConfig) {
-                textarea.value = JSON.stringify(firebaseConfig, null, 2);
+        // =========================================================================
+        // 2. NAVEGAÇÃO, CABEÇALHO E RENDERIZAÇÃO DAS PERGUNTAS
+        // =========================================================================
+        function toggleSettingsMenu(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('settings-dropdown');
+            if (!menu) return;
+            menu.classList.toggle('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeSettingsMenu() {
+            const menu = document.getElementById('settings-dropdown');
+            if (menu) menu.classList.add('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('settings-dropdown');
+            if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target)) {
+                menu.classList.add('hidden');
             }
-            const modal = document.getElementById('firebase-modal');
+        });
+
+        function toggleCompactMode() {
+            isCompactMode = !isCompactMode;
+            const btn = document.getElementById('btn-compact-mode');
+            const label = document.getElementById('compact-mode-label');
+            if (isCompactMode) {
+                btn.className = 'inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl bg-sky-600 text-white border border-sky-600 text-xs font-bold transition-colors active:scale-95 min-h-[42px]';
+                label.textContent = 'Texto POP';
+                showToast('Modo Ronda Rápida ativado.', 'info');
+            } else {
+                btn.className = 'inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold transition-colors active:scale-95 min-h-[42px]';
+                label.textContent = 'Ronda Rápida';
+                showToast('Texto completo do POP exibido.', 'info');
+            }
+            renderChecklistItems();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function switchMainView(view) {
+            const viewChecklist = document.getElementById('view-checklist');
+            const viewHistory = document.getElementById('view-history');
+            const navChecklist = document.getElementById('nav-checklist');
+            const navHistory = document.getElementById('nav-history');
+            const stickyBar = document.getElementById('sticky-bottom-bar');
+
+            if (view === 'checklist') {
+                viewChecklist.classList.remove('hidden');
+                viewHistory.classList.add('hidden');
+                stickyBar.classList.remove('hidden');
+                navChecklist.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-slate-900 shadow-xs min-h-[40px]';
+                navHistory.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 min-h-[40px]';
+            } else {
+                viewChecklist.classList.add('hidden');
+                viewHistory.classList.remove('hidden');
+                stickyBar.classList.add('hidden');
+                navHistory.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-slate-900 shadow-xs min-h-[40px]';
+                navChecklist.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 min-h-[40px]';
+                renderHistoryKPIs();
+                renderHistoryList();
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function syncFormHeaderFromDraft() {
+            const state = draftState[currentType];
+            const dateInput = document.getElementById('input-date');
+            if (dateInput) dateInput.value = state.date || getLocalDateISO();
+
+            applyManagerValueToInput(1, state.manager1 || '');
+            applyManagerValueToInput(2, state.manager2 || '');
+
+            const notesEl = document.getElementById('general-notes');
+            if (notesEl && document.activeElement !== notesEl) {
+                notesEl.value = state.generalNotes || '';
+            }
+        }
+
+        function applyManagerValueToInput(slot, val) {
+            const select = document.getElementById(`select-manager-${slot}`);
+            const custom = document.getElementById(`custom-manager-${slot}`);
+            if (!select || !custom) return;
+
+            if (!val) {
+                select.value = '';
+                custom.classList.add('hidden');
+                custom.value = '';
+            } else if (KNOWN_MANAGERS.includes(val)) {
+                select.value = val;
+                custom.classList.add('hidden');
+                custom.value = '';
+            } else {
+                select.value = '__OTHER__';
+                custom.classList.remove('hidden');
+                if (document.activeElement !== custom) custom.value = val;
+            }
+        }
+
+        function selectChecklistType(type) {
+            currentType = type;
+            const template = CHECKLIST_TEMPLATES[type];
+
+            const styles = {
+                abertura: {
+                    active: 'border-sky-600 bg-sky-50 text-sky-900 shadow-xs',
+                    inactive: 'border-slate-200 bg-white text-slate-600 hover:border-sky-300 hover:bg-sky-50/30',
+                    iconActive: 'bg-sky-600 text-white',
+                    iconInactive: 'bg-sky-100 text-sky-700'
+                },
+                passagem: {
+                    active: 'border-teal-600 bg-teal-50 text-teal-900 shadow-xs',
+                    inactive: 'border-slate-200 bg-white text-slate-600 hover:border-teal-300 hover:bg-teal-50/30',
+                    iconActive: 'bg-teal-600 text-white',
+                    iconInactive: 'bg-teal-100 text-teal-700'
+                },
+                fechamento: {
+                    active: 'border-orange-600 bg-orange-50 text-orange-900 shadow-xs',
+                    inactive: 'border-slate-200 bg-white text-slate-600 hover:border-orange-300 hover:bg-orange-50/30',
+                    iconActive: 'bg-orange-600 text-white',
+                    iconInactive: 'bg-orange-100 text-orange-700'
+                }
+            };
+
+            ['abertura', 'passagem', 'fechamento'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const iconBox = btn.querySelector('.icon-box');
+                if (t === type) {
+                    btn.className = `group relative flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2.5 p-2.5 sm:p-4 rounded-2xl border-2 transition-all font-bold text-[11px] sm:text-sm min-h-[64px] sm:min-h-0 active:scale-95 ${styles[t].active}`;
+                    iconBox.className = `w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center transition-colors icon-box ${styles[t].iconActive}`;
+                } else {
+                    btn.className = `group relative flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2.5 p-2.5 sm:p-4 rounded-2xl border-2 transition-all font-bold text-[11px] sm:text-sm min-h-[64px] sm:min-h-0 active:scale-95 ${styles[t].inactive}`;
+                    iconBox.className = `w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center transition-colors icon-box ${styles[t].iconInactive}`;
+                }
+            });
+
+            const banner = document.getElementById('theme-banner');
+            banner.className = `px-4 sm:px-5 py-3 text-white flex items-center justify-between gap-2 transition-colors ${template.bannerBg}`;
+            document.getElementById('banner-title').textContent = template.title;
+
+            const mgr1Container = document.getElementById('manager-primary-container');
+            const mgr2Container = document.getElementById('manager-secondary-container');
+            const labelMgr1 = document.getElementById('label-manager-1');
+
+            if (type === 'passagem') {
+                mgr1Container.className = 'sm:col-span-4';
+                mgr2Container.classList.remove('hidden');
+                labelMgr1.textContent = 'Gerente que Entrega *';
+            } else {
+                mgr1Container.className = 'sm:col-span-8';
+                mgr2Container.classList.add('hidden');
+                labelMgr1.textContent = 'Gerente Operacional Responsável *';
+            }
+
+            syncFormHeaderFromDraft();
+            renderChecklistItems();
+            updateProgressUI();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function scheduleDraftCloudSync(delayMs = 450) {
+            saveLocalBackup();
+            clearTimeout(draftSyncTimer);
+            draftSyncTimer = setTimeout(() => {
+                if (typeof window.__cloudPushDraft === 'function') {
+                    window.__cloudPushDraft(currentType);
+                }
+            }, delayMs);
+        }
+
+        function handleHeaderFieldChange() {
+            draftState[currentType].date = document.getElementById('input-date').value;
+            draftState[currentType].manager1 = getManagerValue(1);
+            draftState[currentType].manager2 = currentType === 'passagem' ? getManagerValue(2) : '';
+            scheduleDraftCloudSync(350);
+        }
+
+        function handleGeneralNotesChange(val) {
+            draftState[currentType].generalNotes = val;
+            scheduleDraftCloudSync(550);
+        }
+
+        function handleManagerSelect(slot) {
+            const select = document.getElementById(`select-manager-${slot}`);
+            const customInput = document.getElementById(`custom-manager-${slot}`);
+            if (select.value === '__OTHER__') {
+                customInput.classList.remove('hidden');
+                customInput.focus();
+            } else {
+                customInput.classList.add('hidden');
+                customInput.value = '';
+            }
+            handleHeaderFieldChange();
+        }
+
+        function getManagerValue(slot) {
+            const select = document.getElementById(`select-manager-${slot}`);
+            if (!select) return '';
+            if (select.value === '__OTHER__') {
+                return (document.getElementById(`custom-manager-${slot}`).value || '').trim();
+            }
+            return (select.value || '').trim();
+        }
+
+        function setItemFilter(filter) {
+            currentItemFilter = filter;
+            ['all', 'unanswered', 'critical', 'nc'].forEach(f => {
+                const btn = document.getElementById(`filter-${f}`);
+                if (!btn) return;
+                if (f === filter) {
+                    btn.className = 'px-2 py-2 sm:py-1 rounded-lg font-bold bg-white text-slate-900 shadow-xs text-center';
+                } else {
+                    btn.className = 'px-2 py-2 sm:py-1 rounded-lg font-semibold text-slate-600 hover:text-slate-900 text-center';
+                }
+            });
+            renderChecklistItems();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function renderChecklistItems() {
+            const container = document.getElementById('checklist-items-container');
+            if (!container) return;
+            const template = CHECKLIST_TEMPLATES[currentType];
+            const state = draftState[currentType];
+            if (!state.temps) state.temps = {};
+
+            let html = '';
+
+            template.sections.forEach(section => {
+                const filteredItems = section.items.filter(item => {
+                    const status = state.answers[item.num];
+                    if (currentItemFilter === 'unanswered') return !status;
+                    if (currentItemFilter === 'critical') return !!item.critical;
+                    if (currentItemFilter === 'nc') return status === 'NC';
+                    return true;
+                });
+
+                if (filteredItems.length === 0) return;
+
+                html += `
+                <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                    <div class="px-3.5 sm:px-5 py-3 bg-slate-100/90 border-b border-slate-200 flex items-center justify-between gap-2">
+                        <h3 class="font-extrabold text-[11px] sm:text-xs tracking-wider uppercase text-slate-700 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full ${template.bannerBg} shrink-0"></span>
+                            <span>${section.name}</span>
+                        </h3>
+                        <span class="text-[11px] font-semibold text-slate-500 shrink-0">${filteredItems.length} ${filteredItems.length === 1 ? 'item' : 'itens'}</span>
+                    </div>
+                    <div class="divide-y divide-slate-100">
+                `;
+
+                filteredItems.forEach(item => {
+                    const status = state.answers[item.num] || null;
+                    const note = state.notes[item.num] || '';
+                    const tempVal = state.temps[item.num] || '';
+
+                    let rowBg = 'bg-white hover:bg-slate-50/70';
+                    if (status === 'OK') rowBg = 'bg-emerald-50/30';
+                    if (status === 'NA') rowBg = 'bg-slate-50/80';
+                    if (status === 'NC') rowBg = 'bg-rose-50/50';
+
+                    const criticalBadge = item.critical
+                        ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-extrabold uppercase tracking-wide">Crítico</span>`
+                        : '';
+
+                    const tempInputHtml = item.hasTemp
+                        ? `<div class="mt-2 inline-flex items-center gap-1.5 bg-sky-50/80 border border-sky-200 px-2.5 py-1 rounded-lg">
+                               <i data-lucide="thermometer" class="w-3.5 h-3.5 text-sky-600 shrink-0"></i>
+                               <span class="text-[11px] font-bold text-sky-900">Temp:</span>
+                               <input type="text" value="${escapeHtml(tempVal)}" oninput="setItemTemp(${item.num}, this.value)" placeholder="${item.tempPlaceholder || '°C'}" class="w-28 sm:w-32 px-2 py-0.5 bg-white border border-sky-300 rounded text-xs font-bold text-slate-800 focus:outline-none focus:ring-1 focus:ring-sky-500">
+                           </div>`
+                        : '';
+
+                    html += `
+                    <div id="item-row-${item.num}" class="p-3.5 sm:px-5 sm:py-4 transition-colors ${rowBg}">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div class="flex items-start gap-2.5 sm:gap-3 flex-1">
+                                <span class="w-7 h-7 rounded-lg ${item.critical ? 'bg-amber-100 border-amber-300 text-amber-900' : 'bg-slate-100 border-slate-200 text-slate-700'} border font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                    ${item.num}
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span class="font-bold text-slate-900 text-sm leading-snug">${escapeHtml(item.short || item.text)}</span>
+                                        ${criticalBadge}
+                                    </div>
+                                    ${!isCompactMode && item.short ? `<p class="text-xs text-slate-500 leading-relaxed mt-1">${escapeHtml(item.text)}</p>` : ''}
+                                    ${tempInputHtml}
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-3 md:flex items-center gap-2 shrink-0 w-full md:w-auto">
+                                <button type="button" onclick="setItemStatus(${item.num}, 'OK')"
+                                    class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 md:py-2 rounded-xl text-xs font-bold border transition-all active:scale-95 min-h-[44px] md:min-h-[38px] ${
+                                        status === 'OK'
+                                            ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+                                            : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-400 hover:text-emerald-700'
+                                    }">
+                                    <i data-lucide="check" class="w-4 h-4 shrink-0"></i>
+                                    <span>OK</span>
+                                </button>
+
+                                <button type="button" onclick="setItemStatus(${item.num}, 'NA')"
+                                    class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 md:py-2 rounded-xl text-xs font-bold border transition-all active:scale-95 min-h-[44px] md:min-h-[38px] ${
+                                        status === 'NA'
+                                            ? 'bg-slate-600 text-white border-slate-600 shadow-xs'
+                                            : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400 hover:text-slate-800'
+                                    }">
+                                    <i data-lucide="minus-circle" class="w-4 h-4 shrink-0"></i>
+                                    <span>N.A.</span>
+                                </button>
+
+                                <button type="button" onclick="setItemStatus(${item.num}, 'NC')"
+                                    class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 md:py-2 rounded-xl text-xs font-bold border transition-all active:scale-95 min-h-[44px] md:min-h-[38px] ${
+                                        status === 'NC'
+                                            ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
+                                            : 'bg-white text-slate-600 border-slate-200 hover:border-rose-400 hover:text-rose-700'
+                                    }">
+                                    <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                                    <span>Pendente</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="${status === 'NC' ? 'mt-3 md:pl-10' : 'hidden'}">
+                            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 space-y-1.5">
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-rose-800 flex items-center gap-1.5">
+                                    <i data-lucide="wrench" class="w-3.5 h-3.5 shrink-0"></i>
+                                    <span>Motivo da Pendência / Plano de Ação *</span>
+                                </label>
+                                <input type="text"
+                                    value="${escapeHtml(note)}"
+                                    oninput="setItemNote(${item.num}, this.value)"
+                                    placeholder="Descreva o problema e a ação corretiva..."
+                                    class="w-full px-3 py-2.5 bg-white border border-rose-300 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500 min-h-[42px]">
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                });
+
+                html += `</div></section>`;
+            });
+
+            if (!html) {
+                html = `
+                <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+                    <i data-lucide="check-circle-2" class="w-10 h-10 text-emerald-500 mx-auto"></i>
+                    <p class="font-bold text-slate-800 text-sm">Nenhum item encontrado neste filtro.</p>
+                    <button onclick="setItemFilter('all')" class="text-xs font-bold text-sky-600 hover:underline py-2">Mostrar todos os itens</button>
+                </div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function setItemStatus(itemNum, status) {
+            const state = draftState[currentType];
+            if (state.answers[itemNum] === status) {
+                delete state.answers[itemNum];
+            } else {
+                state.answers[itemNum] = status;
+            }
+            renderChecklistItems();
+            updateProgressUI();
+            if (window.lucide) lucide.createIcons();
+            scheduleDraftCloudSync(250);
+        }
+
+        function setItemNote(itemNum, value) {
+            draftState[currentType].notes[itemNum] = value;
+            saveLocalBackup();
+            clearTimeout(activeNoteTimers[itemNum]);
+            activeNoteTimers[itemNum] = setTimeout(() => {
+                if (typeof window.__cloudPushDraft === 'function') window.__cloudPushDraft(currentType);
+            }, 600);
+        }
+
+        function setItemTemp(itemNum, value) {
+            if (!draftState[currentType].temps) draftState[currentType].temps = {};
+            draftState[currentType].temps[itemNum] = value;
+            saveLocalBackup();
+            clearTimeout(activeNoteTimers['temp_' + itemNum]);
+            activeNoteTimers['temp_' + itemNum] = setTimeout(() => {
+                if (typeof window.__cloudPushDraft === 'function') window.__cloudPushDraft(currentType);
+            }, 600);
+        }
+
+        function markAllRemainingOk() {
+            const template = CHECKLIST_TEMPLATES[currentType];
+            const state = draftState[currentType];
+            let markedCount = 0;
+
+            template.sections.forEach(sec => {
+                sec.items.forEach(item => {
+                    if (!state.answers[item.num]) {
+                        state.answers[item.num] = 'OK';
+                        markedCount++;
+                    }
+                });
+            });
+
+            if (markedCount === 0) {
+                showToast('Todos os itens já estão preenchidos!', 'info');
+                return;
+            }
+
+            renderChecklistItems();
+            updateProgressUI();
+            if (window.lucide) lucide.createIcons();
+            scheduleDraftCloudSync(150);
+            showToast(`${markedCount} itens restantes marcados como OK!`, 'success');
+        }
+
+        function confirmResetCurrent() {
+            openConfirmModal(
+                'Limpar marcações deste checklist?',
+                'Todas as respostas, temperaturas e observações marcadas neste turno serão apagadas.',
+                async () => {
+                    draftState[currentType] = createEmptyShiftDraft();
+                    syncFormHeaderFromDraft();
+                    document.getElementById('confirm-declaration').checked = false;
+                    renderChecklistItems();
+                    updateProgressUI();
+                    if (window.lucide) lucide.createIcons();
+                    saveLocalBackup();
+                    if (typeof window.__cloudPushDraft === 'function') await window.__cloudPushDraft(currentType);
+                    showToast('Formulário limpo com sucesso.', 'info');
+                }
+            );
+        }
+
+        function updateProgressUI() {
+            const template = CHECKLIST_TEMPLATES[currentType];
+            const state = draftState[currentType];
+
+            let totalItems = 0;
+            let okCount = 0;
+            let naCount = 0;
+            let ncCount = 0;
+
+            template.sections.forEach(sec => {
+                sec.items.forEach(item => {
+                    totalItems++;
+                    const st = state.answers[item.num];
+                    if (st === 'OK') okCount++;
+                    else if (st === 'NA') naCount++;
+                    else if (st === 'NC') ncCount++;
+                });
+            });
+
+            const answeredCount = okCount + naCount + ncCount;
+            const pct = totalItems > 0 ? Math.round((answeredCount / totalItems) * 100) : 0;
+
+            document.getElementById('progress-text').textContent = `${pct}% (${answeredCount}/${totalItems})`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('count-ok').textContent = okCount;
+            document.getElementById('count-na').textContent = naCount;
+            document.getElementById('count-nc').textContent = ncCount;
+
+            document.getElementById('sticky-counter').textContent = `${answeredCount} / ${totalItems}`;
+            document.getElementById('sticky-nc').textContent = ncCount;
+        }
+
+        // =========================================================================
+        // 3. SALVAMENTO, WHATSAPP, HISTÓRICO E EXPORTAÇÕES
+        // =========================================================================
+        async function saveChecklistRecord() {
+            const template = CHECKLIST_TEMPLATES[currentType];
+            const state = draftState[currentType];
+            const dateVal = document.getElementById('input-date').value;
+            const manager1 = getManagerValue(1);
+            const manager2 = currentType === 'passagem' ? getManagerValue(2) : '';
+            const generalNotes = document.getElementById('general-notes').value.trim();
+            const declared = document.getElementById('confirm-declaration').checked;
+
+            if (!dateVal) {
+                showToast('Informe a data do plantão.', 'error');
+                document.getElementById('input-date').focus();
+                return;
+            }
+            if (!manager1) {
+                showToast('Selecione ou digite o nome do Gerente Operacional.', 'error');
+                document.getElementById('select-manager-1').focus();
+                return;
+            }
+            if (currentType === 'passagem' && !manager2) {
+                showToast('Na Passagem de Plantão, informe o Gerente que assume.', 'error');
+                document.getElementById('select-manager-2').focus();
+                return;
+            }
+
+            const unanswered = [];
+            const ncWithoutNote = [];
+            let okCount = 0;
+            let naCount = 0;
+            let ncCount = 0;
+            const itemsSnapshot = [];
+
+            template.sections.forEach(sec => {
+                sec.items.forEach(item => {
+                    const st = state.answers[item.num];
+                    const note = (state.notes[item.num] || '').trim();
+                    const temp = (state.temps && state.temps[item.num] ? state.temps[item.num] : '').trim();
+
+                    if (!st) {
+                        unanswered.push(item.num);
+                    } else {
+                        if (st === 'OK') okCount++;
+                        if (st === 'NA') naCount++;
+                        if (st === 'NC') {
+                            ncCount++;
+                            if (!note) ncWithoutNote.push(item.num);
+                        }
+                    }
+
+                    itemsSnapshot.push({
+                        num: item.num,
+                        section: sec.name,
+                        short: item.short || '',
+                        text: item.text,
+                        critical: !!item.critical,
+                        temp: temp,
+                        status: st || 'NAO_RESPONDIDO',
+                        note: note
+                    });
+                });
+            });
+
+            if (unanswered.length > 0) {
+                showToast(`Faltam ${unanswered.length} item(ns) para responder (ex: item #${unanswered[0]}).`, 'error');
+                setItemFilter('unanswered');
+                return;
+            }
+
+            if (ncWithoutNote.length > 0) {
+                showToast(`Descreva o plano de ação da pendência no item #${ncWithoutNote[0]}.`, 'error');
+                setItemFilter('nc');
+                return;
+            }
+
+            if (!declared) {
+                showToast('Marque a declaração de conferência presencial antes de salvar.', 'error');
+                document.getElementById('confirm-declaration').focus();
+                return;
+            }
+
+            const applicableTotal = okCount + ncCount;
+            const compliancePct = applicableTotal > 0 ? Math.round((okCount / applicableTotal) * 100) : 100;
+            const managerDisplay = currentType === 'passagem' ? `${manager1} → ${manager2}` : manager1;
+
+            const record = {
+                id: 'CHK-' + Date.now(),
+                createdAt: new Date().toISOString(),
+                unit: 'Giraffas - Aeroporto Viracopos',
+                type: currentType,
+                typeTitle: template.title,
+                shortTitle: template.shortTitle,
+                date: dateVal,
+                manager1: manager1,
+                manager2: manager2,
+                managerDisplay: managerDisplay,
+                summary: {
+                    total: itemsSnapshot.length,
+                    ok: okCount,
+                    na: naCount,
+                    nc: ncCount,
+                    compliancePct: compliancePct
+                },
+                generalNotes: generalNotes,
+                items: itemsSnapshot
+            };
+
+            const btnSave = document.getElementById('btn-save-main');
+            if (btnSave) btnSave.disabled = true;
+
+            try {
+                let savedToCloud = false;
+                if (typeof window.__cloudSaveRecord === 'function') {
+                    savedToCloud = await window.__cloudSaveRecord(record);
+                }
+                if (!savedToCloud) {
+                    savedRecords.unshift(record);
+                    saveLocalBackup();
+                    updateHistoryBadge();
+                }
+
+                if (getSheetsWebhookUrl()) {
+                    sendRecordToGoogleSheets(record).then(sent => {
+                        if (sent) showToast('Checklist também gravado na Planilha Google!', 'info');
+                    });
+                }
+
+                draftState[currentType] = createEmptyShiftDraft();
+                syncFormHeaderFromDraft();
+                document.getElementById('confirm-declaration').checked = false;
+                setItemFilter('all');
+                saveLocalBackup();
+                if (typeof window.__cloudPushDraft === 'function') await window.__cloudPushDraft(currentType);
+                renderChecklistItems();
+                updateProgressUI();
+
+                openSuccessModal(record);
+            } catch (err) {
+                savedRecords.unshift(record);
+                saveLocalBackup();
+                updateHistoryBadge();
+                openSuccessModal(record);
+            } finally {
+                if (btnSave) btnSave.disabled = false;
+            }
+        }
+
+        function openSuccessModal(rec) {
+            lastSavedRecordForModal = rec;
+            const summaryText = buildWhatsAppMessage(rec);
+            document.getElementById('success-modal-subtitle').textContent =
+                `${rec.shortTitle} • ${formatDateBR(rec.date)} • ${rec.summary.compliancePct}% conforme`;
+            document.getElementById('success-summary-box').textContent = summaryText;
+
+            document.getElementById('success-whatsapp-direct-btn').onclick = () => {
+                sendDirectlyToWhatsApp(rec);
+            };
+
+            const modal = document.getElementById('success-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
-        function closeFirebaseConfigModal() {
-            const modal = document.getElementById('firebase-modal');
+        function closeSuccessModalAndGoHistory() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            switchMainView('history');
+        }
+
+        function buildWhatsAppMessage(rec) {
+            const ncItems = rec.items.filter(i => i.status === 'NC');
+            const tempItems = rec.items.filter(i => i.temp);
+            let msg = `*GIRAFFAS VIRACOPOS - ${rec.typeTitle}*\n`;
+            msg += `📅 *Data:* ${formatDateBR(rec.date)}\n`;
+            msg += `👤 *Gerente(s):* ${rec.managerDisplay}\n`;
+            msg += `📊 *Conformidade:* ${rec.summary.compliancePct}% (OK: ${rec.summary.ok} | N.A.: ${rec.summary.na} | Pend: ${rec.summary.nc})\n`;
+
+            if (tempItems.length > 0) {
+                msg += `\n🌡️ *Temperaturas Registradas:*\n`;
+                tempItems.forEach(t => {
+                    msg += `• #${t.num} (${t.short || 'Equip.'}): *${t.temp}*\n`;
+                });
+            }
+
+            if (ncItems.length > 0) {
+                msg += `\n⚠️ *Pendências / Planos de Ação (${ncItems.length}):*\n`;
+                ncItems.forEach(nc => {
+                    msg += `• *#${nc.num}:* ${nc.note}\n`;
+                });
+            } else {
+                msg += `\n✅ *Nenhuma pendência apontada no plantão.*\n`;
+            }
+
+            if (rec.generalNotes) {
+                msg += `\n📝 *Observações:* ${rec.generalNotes}`;
+            }
+            return msg;
+        }
+
+        function sendDirectlyToWhatsApp(rec) {
+            const msg = buildWhatsAppMessage(rec);
+            copyWhatsAppSummary(rec);
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function copyWhatsAppSummary(rec) {
+            const msg = buildWhatsAppMessage(rec);
+            const textarea = document.createElement('textarea');
+            textarea.value = msg;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Resumo copiado! Cole no grupo do WhatsApp.', 'success');
+            } catch (e) {
+                showToast('Não foi possível copiar o resumo.', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function updateHistoryBadge() {
+            const badge = document.getElementById('history-badge');
+            if (badge) badge.textContent = savedRecords.length;
+        }
+
+        function getFilteredRecords() {
+            const fDate = document.getElementById('filter-hist-date').value;
+            const fType = document.getElementById('filter-hist-type').value;
+            const fManager = document.getElementById('filter-hist-manager').value;
+            const fStatus = document.getElementById('filter-hist-status').value;
+
+            return savedRecords.filter(rec => {
+                if (fDate && rec.date !== fDate) return false;
+                if (fType !== 'all' && rec.type !== fType) return false;
+                if (fManager !== 'all') {
+                    if (rec.manager1 !== fManager && rec.manager2 !== fManager) return false;
+                }
+                if (fStatus === 'with-issues' && rec.summary.nc === 0) return false;
+                if (fStatus === 'clean' && rec.summary.nc > 0) return false;
+                return true;
+            });
+        }
+
+        function renderHistoryKPIs() {
+            const today = getLocalDateISO();
+            const total = savedRecords.length;
+            const totalIssues = savedRecords.reduce((acc, r) => acc + (r.summary?.nc || 0), 0);
+            const todayCount = savedRecords.filter(r => r.date === today).length;
+            const avgCompliance = total > 0
+                ? Math.round(savedRecords.reduce((acc, r) => acc + (r.summary?.compliancePct || 0), 0) / total)
+                : 0;
+
+            document.getElementById('kpi-total').textContent = total;
+            document.getElementById('kpi-compliance').textContent = `${avgCompliance}%`;
+            document.getElementById('kpi-issues').textContent = totalIssues;
+            document.getElementById('kpi-today').textContent = todayCount;
+        }
+
+        function renderHistoryList() {
+            const container = document.getElementById('history-list-container');
+            if (!container) return;
+            const list = getFilteredRecords();
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                        <i data-lucide="folder-open" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-base">Nenhum checklist encontrado</h3>
+                        <p class="text-xs text-slate-500 mt-1">Preencha um checklist na aba Preencher ou ajuste os filtros acima.</p>
+                    </div>
+                </div>`;
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            let html = '';
+            list.forEach(rec => {
+                const tpl = CHECKLIST_TEMPLATES[rec.type] || CHECKLIST_TEMPLATES.abertura;
+                const timeStr = rec.createdAt ? new Date(rec.createdAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+                const hasIssues = (rec.summary?.nc || 0) > 0;
+                const ncItems = (rec.items || []).filter(i => i.status === 'NC');
+
+                let ncPreviewHtml = '';
+                if (ncItems.length > 0) {
+                    ncPreviewHtml = `
+                    <div class="mt-3 pt-3 border-t border-rose-100 bg-rose-50/60 -mx-3.5 sm:-mx-4 -mb-3.5 sm:-mb-4 px-3.5 sm:px-4 py-2.5 rounded-b-2xl space-y-1">
+                        <span class="text-[11px] font-extrabold uppercase text-rose-700 flex items-center gap-1">
+                            <i data-lucide="alert-triangle" class="w-3.5 h-3.5 shrink-0"></i>
+                            Pendências apontadas (${ncItems.length}):
+                        </span>
+                        ${ncItems.slice(0, 2).map(nc => `
+                            <p class="text-xs text-rose-900 truncate">
+                                <strong>#${nc.num}:</strong> ${escapeHtml(nc.note)}
+                            </p>
+                        `).join('')}
+                        ${ncItems.length > 2 ? `<p class="text-[11px] font-semibold text-rose-700">+ ${ncItems.length - 2} outra(s) pendência(s)...</p>` : ''}
+                    </div>`;
+                }
+
+                html += `
+                <div onclick="openDetailModal('${rec.id}')" class="bg-white rounded-2xl border ${hasIssues ? 'border-rose-200' : 'border-slate-200'} p-3.5 sm:p-4 shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-[0.99]">
+                    <div class="flex flex-wrap items-start justify-between gap-2.5">
+                        <div class="space-y-1 min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold uppercase border ${tpl.badgeBg}">
+                                    ${rec.shortTitle}
+                                </span>
+                                <span class="text-xs font-bold text-slate-700 flex items-center gap-1">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i>
+                                    ${formatDateBR(rec.date)} ${timeStr ? 'às ' + timeStr : ''}
+                                </span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1.5 pt-0.5 truncate">
+                                <i data-lucide="user-check" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                                <span class="truncate">${escapeHtml(rec.managerDisplay)}</span>
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <div class="text-right">
+                                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg inline-block ${
+                                    rec.summary.compliancePct === 100
+                                        ? 'bg-emerald-100 text-emerald-800'
+                                        : 'bg-amber-100 text-amber-800'
+                                }">
+                                    ${rec.summary.compliancePct}% Conforme
+                                </span>
+                                <div class="text-[11px] text-slate-500 font-semibold mt-1">
+                                    OK: ${rec.summary.ok} • N.A.: ${rec.summary.na} • Pend: <strong class="${hasIssues ? 'text-rose-600' : ''}">${rec.summary.nc}</strong>
+                                </div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i>
+                        </div>
+                    </div>
+                    ${ncPreviewHtml}
+                </div>`;
+            });
+
+            container.innerHTML = html;
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function openDetailModal(recordId) {
+            const rec = savedRecords.find(r => r.id === recordId);
+            if (!rec) return;
+
+            const tpl = CHECKLIST_TEMPLATES[rec.type] || CHECKLIST_TEMPLATES.abertura;
+            const header = document.getElementById('modal-header');
+            header.className = `px-4 sm:px-5 py-3.5 sm:py-4 text-white flex items-center justify-between gap-3 ${tpl.bannerBg}`;
+
+            document.getElementById('modal-title').textContent = rec.typeTitle;
+            document.getElementById('modal-subtitle').textContent = `${rec.unit} • ${formatDateBR(rec.date)} • ${rec.managerDisplay}`;
+
+            let bodyHtml = `
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                        <span class="text-[10px] sm:text-[11px] font-bold text-emerald-700 block">CONFORME (OK)</span>
+                        <span class="text-lg font-extrabold text-emerald-800">${rec.summary.ok}</span>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-100 border border-slate-200">
+                        <span class="text-[10px] sm:text-[11px] font-bold text-slate-600 block">NÃO SE APLICA</span>
+                        <span class="text-lg font-extrabold text-slate-800">${rec.summary.na}</span>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200">
+                        <span class="text-[10px] sm:text-[11px] font-bold text-rose-700 block">PENDÊNCIAS</span>
+                        <span class="text-lg font-extrabold text-rose-800">${rec.summary.nc}</span>
+                    </div>
+                </div>
+            `;
+
+            if (rec.generalNotes) {
+                bodyHtml += `
+                <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+                    <span class="text-xs font-extrabold uppercase text-amber-800 block mb-1">Observações Gerais do Plantão:</span>
+                    <p class="text-xs sm:text-sm text-slate-800 whitespace-pre-line">${escapeHtml(rec.generalNotes)}</p>
+                </div>`;
+            }
+
+            bodyHtml += `<div class="space-y-2">`;
+            rec.items.forEach(item => {
+                let badge = `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800">OK</span>`;
+                if (item.status === 'NA') badge = `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-200 text-slate-700">N.A.</span>`;
+                if (item.status === 'NC') badge = `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-600 text-white">PENDENTE</span>`;
+
+                const tempTag = item.temp
+                    ? `<span class="inline-flex items-center gap-1 ml-1.5 px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">🌡️ ${escapeHtml(item.temp)}</span>`
+                    : '';
+
+                bodyHtml += `
+                <div class="p-3 rounded-xl border ${item.status === 'NC' ? 'border-rose-300 bg-rose-50/50' : 'border-slate-200 bg-white'}">
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs text-slate-800"><strong>#${item.num}</strong> - ${escapeHtml(item.text)}${tempTag}</p>
+                        <div class="shrink-0">${badge}</div>
+                    </div>
+                    ${item.note ? `<p class="mt-1.5 text-xs font-semibold text-rose-800 bg-rose-100/70 px-2.5 py-1.5 rounded-lg">Ação / Obs: ${escapeHtml(item.note)}</p>` : ''}
+                </div>`;
+            });
+            bodyHtml += `</div>`;
+
+            document.getElementById('modal-body').innerHTML = bodyHtml;
+
+            document.getElementById('modal-delete-btn').onclick = () => {
+                closeDetailModal();
+                openConfirmModal(
+                    'Excluir registro permanentemente?',
+                    `Deseja remover o checklist ${rec.shortTitle} de ${formatDateBR(rec.date)} (${rec.managerDisplay})?`,
+                    async () => {
+                        if (typeof window.__cloudDeleteRecord === 'function') {
+                            await window.__cloudDeleteRecord(rec.docId || rec.id);
+                        }
+                        savedRecords = savedRecords.filter(r => r.id !== rec.id);
+                        saveLocalBackup();
+                        updateHistoryBadge();
+                        renderHistoryKPIs();
+                        renderHistoryList();
+                        showToast('Registro excluído.', 'info');
+                    }
+                );
+            };
+
+            document.getElementById('modal-whatsapp-btn').onclick = () => copyWhatsAppSummary(rec);
+            document.getElementById('modal-print-btn').onclick = () => printSingleRecord(rec);
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detail-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
 
-        function saveFirebaseConfigFromUI() {
-            const raw = document.getElementById('input-firebase-json').value.trim();
-            if (!raw) {
-                showToast('Cole o JSON do firebaseConfig antes de salvar.', 'error');
+        function exportToCSV() {
+            const list = getFilteredRecords();
+            if (list.length === 0) {
+                showToast('Não há registros filtrados para exportar.', 'error');
                 return;
             }
-            try {
-                // Permite colar tanto JSON puro quanto "const firebaseConfig = { ... };"
-                const cleaned = raw
-                    .replace(/^[^{]*/, '')
-                    .replace(/;?\s*$/, '')
-                    .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
-                const parsed = JSON.parse(cleaned);
-                if (!parsed.apiKey || !parsed.projectId) {
-                    showToast('O objeto precisa conter ao menos apiKey e projectId.', 'error');
-                    return;
-                }
-                localStorage.setItem(LOCAL_FIREBASE_CFG_KEY, JSON.stringify(parsed));
-                showToast('Firebase configurado! Recarregando conexão...', 'success');
-                setTimeout(() => window.location.reload(), 700);
-            } catch (err) {
-                showToast('Formato inválido. Cole o objeto { apiKey: "...", projectId: "..." } do Firebase.', 'error');
-            }
+            const headers = ['ID', 'Unidade', 'Data', 'Horario', 'Checklist', 'Gerente(s)', 'Conformidade', 'OK', 'NA', 'Pendencias', 'Obs Gerais', 'Item #', 'Secao', 'Descricao', 'Status', 'Temp', 'Plano de Acao'];
+            const rows = [headers.join(';')];
+            list.forEach(rec => {
+                const timeStr = rec.createdAt ? new Date(rec.createdAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+                rec.items.forEach(item => {
+                    rows.push([
+                        rec.id, rec.unit, formatDateBR(rec.date), timeStr, rec.shortTitle,
+                        cleanCSV(rec.managerDisplay), rec.summary.compliancePct + '%',
+                        rec.summary.ok, rec.summary.na, rec.summary.nc,
+                        cleanCSV(rec.generalNotes), item.num, cleanCSV(item.section),
+                        cleanCSV(item.text), item.status, cleanCSV(item.temp || ''), cleanCSV(item.note)
+                    ].join(';'));
+                });
+            });
+            const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Checklists_Giraffas_Viracopos_${getLocalDateISO()}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Arquivo CSV exportado com sucesso!', 'success');
         }
 
-        function clearSavedFirebaseConfig() {
-            localStorage.removeItem(LOCAL_FIREBASE_CFG_KEY);
-            document.getElementById('input-firebase-json').value = '';
-            showToast('Configuração externa do Firebase removida.', 'info');
+        function cleanCSV(str) {
+            if (!str) return '""';
+            return `"${String(str).replace(/"/g, '""').replace(/\r?\n|\r/g, ' ')}"`;
+        }
+
+        function printSingleRecord(rec) {
+            const printArea = document.getElementById('print-area');
+            let currentSection = '';
+            let itemsRows = '';
+            rec.items.forEach(item => {
+                if (item.section !== currentSection) {
+                    currentSection = item.section;
+                    itemsRows += `<tr class="bg-slate-200"><td colspan="3" class="border border-slate-400 px-2 py-1 font-bold text-xs uppercase">${currentSection}</td></tr>`;
+                }
+                const statusLabel = item.status === 'OK' ? '✔ OK' : (item.status === 'NA' ? 'N.A.' : '✘ PENDENTE');
+                itemsRows += `
+                <tr class="print-break-inside">
+                    <td class="border border-slate-400 px-2 py-1 text-center font-bold text-xs w-10">${item.num}</td>
+                    <td class="border border-slate-400 px-2 py-1 text-xs">
+                        ${escapeHtml(item.text)} ${item.temp ? `<strong>[Temp: ${escapeHtml(item.temp)}]</strong>` : ''}
+                        ${item.note ? `<div class="mt-1 font-bold text-rose-700">Obs/Ação: ${escapeHtml(item.note)}</div>` : ''}
+                    </td>
+                    <td class="border border-slate-400 px-2 py-1 text-center font-bold text-xs w-24">${statusLabel}</td>
+                </tr>`;
+            });
+            printArea.innerHTML = `
+                <div class="border-2 border-slate-800 p-4 mb-4">
+                    <div class="flex justify-between items-center border-b border-slate-400 pb-2 mb-2">
+                        <div>
+                            <h1 class="text-lg font-extrabold uppercase">GIRAFFAS - AEROPORTO VIRACOPOS</h1>
+                            <h2 class="text-sm font-bold">${rec.typeTitle}</h2>
+                        </div>
+                        <div class="text-right text-xs">
+                            <p><strong>Data:</strong> ${formatDateBR(rec.date)}</p>
+                            <p><strong>Conformidade:</strong> ${rec.summary.compliancePct}%</p>
+                        </div>
+                    </div>
+                    <p class="text-xs"><strong>Gerente(s):</strong> ${escapeHtml(rec.managerDisplay)}</p>
+                    ${rec.generalNotes ? `<p class="text-xs mt-1"><strong>Observações:</strong> ${escapeHtml(rec.generalNotes)}</p>` : ''}
+                </div>
+                <table class="w-full border-collapse border border-slate-400">
+                    <thead><tr class="bg-slate-800 text-white text-xs"><th class="border border-slate-400 px-2 py-1">#</th><th class="border border-slate-400 px-2 py-1 text-left">Item</th><th class="border border-slate-400 px-2 py-1">Status</th></tr></thead>
+                    <tbody>${itemsRows}</tbody>
+                </table>
+            `;
+            window.print();
         }
 
         function exportBackupJSON() {
-            const backup = {
-                app: 'Checklists Operacionais | Giraffas - Aeroporto Viracopos',
-                retentionPolicyDays: RETENTION_DAYS,
+            const validRecords = savedRecords.filter(isWithin50Days);
+            const payload = {
+                app: 'Checklists Giraffas - Aeroporto Viracopos',
+                retentionDays: RETENTION_DAYS,
                 exportedAt: new Date().toISOString(),
-                drafts: draftState,
-                recordsCount: savedRecords.length,
-                records: savedRecords
+                records: validRecords
             };
-            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8' });
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `Backup_50dias_Checklists_Viracopos_${getLocalDateISO()}.json`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Backup_50dias_Giraffas_Viracopos_${getLocalDateISO()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast('Backup JSON (50 dias) baixado com sucesso!', 'success');
+            showToast(`Backup de ${validRecords.length} registro(s) baixado!`, 'success');
         }
 
         function importBackupJSON(event) {
-            const file = event.target.files[0];
+            const file = event.target.files && event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = async (e) => {
                 try {
-                    const data = JSON.parse(e.target.result);
-                    if (!Array.isArray(data.records)) {
-                        showToast('Arquivo de backup inválido.', 'error');
-                        return;
-                    }
+                    const parsed = JSON.parse(e.target.result);
+                    const incoming = Array.isArray(parsed) ? parsed : (parsed.records || []);
+                    const validIncoming = incoming.filter(isWithin50Days);
                     const existingIds = new Set(savedRecords.map(r => r.id));
-                    let importedCount = 0;
-
-                    for (const rec of data.records) {
-                        if (!rec.id || existingIds.has(rec.id)) continue;
-                        savedRecords.push(rec);
-                        importedCount++;
-                        if (isCloudReady && currentUser && db) {
-                            const recordsColRef = collection(db, 'artifacts', SHARED_UNIT_ID, 'public', 'data', 'checklists_viracopos_records');
-                            await setDoc(doc(recordsColRef, rec.id), rec);
+                    let added = 0;
+                    for (const rec of validIncoming) {
+                        if (rec && rec.id && !existingIds.has(rec.id)) {
+                            savedRecords.push(rec);
+                            added++;
                         }
                     }
-
                     savedRecords.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
                     saveLocalBackup();
                     updateHistoryBadge();
                     renderHistoryKPIs();
                     renderHistoryList();
-                    showToast(`${importedCount} checklist(s) restaurado(s) do backup!`, 'success');
+                    if (typeof window.__cloudSyncPending === 'function') await window.__cloudSyncPending();
+                    showToast(`${added} registro(s) restaurado(s)!`, 'success');
                 } catch (err) {
-                    showToast('Erro ao ler arquivo de backup JSON.', 'error');
+                    showToast('Arquivo JSON inválido.', 'error');
                 }
             };
             reader.readAsText(file);
-            event.target.value = '';
         }
 
-        // =========================================================================
-        // 5. INTEGRAÇÃO COM GOOGLE PLANILHAS (GOOGLE SHEETS)
-        // =========================================================================
-        function bootstrapSheetsUrlFromQuery() {
+        // Google Planilhas (Opcional)
+        function getSheetsWebhookUrl() {
+            try { return (localStorage.getItem(STORAGE_SHEETS_URL_KEY) || '').trim(); } catch (e) { return ''; }
+        }
+        function openSheetsConfigModal() {
+            document.getElementById('input-sheets-url').value = getSheetsWebhookUrl();
+            const m = document.getElementById('sheets-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+        function closeSheetsConfigModal() {
+            const m = document.getElementById('sheets-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+        function saveSheetsWebhookUrl() {
+            const val = document.getElementById('input-sheets-url').value.trim();
+            localStorage.setItem(STORAGE_SHEETS_URL_KEY, val);
+            closeSheetsConfigModal();
+            showToast(val ? 'Link da Planilha Google salvo!' : 'Link removido.', 'success');
+        }
+        async function testSheetsConnection() {
+            const url = document.getElementById('input-sheets-url').value.trim();
+            if (!url) { showToast('Cole o link /exec primeiro.', 'error'); return; }
+            localStorage.setItem(STORAGE_SHEETS_URL_KEY, url);
             try {
-// ... existing code ... -->
-            const ok = await sendRecordToGoogleSheets(testPayload);
-            if (ok) {
-                setCloudStatus('connected', 'Planilha Ativa');
-                showToast('Teste enviado! Confira a aba "Resumo_Plantoes" na sua Planilha Google.', 'success');
-            } else {
-                showToast('Falha no envio. Verifique sua internet e se o acesso está como "Qualquer pessoa".', 'error');
+                await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ id: 'TESTE-' + Date.now(), shortTitle: 'Teste', date: getLocalDateISO(), managerDisplay: 'Teste', summary: { compliancePct: 100, ok: 1, na: 0, nc: 0 }, items: [] }) });
+                showToast('Linha de teste enviada para a Planilha!', 'success');
+            } catch (e) {
+                showToast('Erro ao enviar teste.', 'error');
             }
         }
-
-        // =========================================================================
-        // 6. SINCRONIZAÇÃO EM TEMPO REAL COM FIREBASE (COMPARTILHADO)
-        // =========================================================================
-        async function syncPendingLocalRecordsToCloud() {
-            if (!isCloudReady || !currentUser || !db || savedRecords.length === 0) return;
+        async function sendRecordToGoogleSheets(rec) {
+            const url = getSheetsWebhookUrl();
+            if (!url) return false;
             try {
-// ... existing code ... -->
-            } catch (err) {
-                console.warn('Erro ao sincronizar nuvem, mantido salvo localmente:', err);
-                setCloudStatus('local', 'Local (50d)');
-            }
+                await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec) });
+                return true;
+            } catch (e) { return false; }
         }
 
-        function scheduleDraftCloudSync(delayMs = 400) {
-            saveLocalBackup();
-            clearTimeout(draftSyncTimer);
-            draftSyncTimer = setTimeout(() => {
-                pushDraftToCloud(currentType);
-            }, delayMs);
+        // Modal Firebase & Download GitHub
+        function openFirebaseConfigModal() {
+            document.getElementById('input-firebase-json').value = JSON.stringify(getActiveFirebaseConfig(), null, 2);
+            const m = document.getElementById('firebase-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
         }
-
-        function syncFormHeaderFromDraft() {
-            const state = draftState[currentType] || createEmptyShiftDraft();
-            const dateInput = document.getElementById('input-date');
-            if (dateInput) dateInput.value = state.date || getLocalDateISO();
-
-            const applyManagerSlot = (slot, value) => {
-                const select = document.getElementById(`select-manager-${slot}`);
-                const customInput = document.getElementById(`custom-manager-${slot}`);
-                if (!select || !customInput) return;
-
-                if (!value) {
-                    select.value = '';
-                    customInput.classList.add('hidden');
-                    customInput.value = '';
-                } else if (KNOWN_MANAGERS.includes(value)) {
-                    select.value = value;
-                    customInput.classList.add('hidden');
-                    customInput.value = '';
-                } else {
-                    select.value = '__OTHER__';
-                    customInput.classList.remove('hidden');
-                    customInput.value = value;
-                }
-            };
-
-            applyManagerSlot(1, state.manager1 || '');
-            applyManagerSlot(2, state.manager2 || '');
-
-            const notesEl = document.getElementById('general-notes');
-            if (notesEl) notesEl.value = state.generalNotes || '';
+        function closeFirebaseConfigModal() {
+            const m = document.getElementById('firebase-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
         }
-
+        function saveFirebaseConfigFromUI() {
+            try {
+                const parsed = JSON.parse(document.getElementById('input-firebase-json').value.trim());
+                if (!parsed.apiKey || !parsed.projectId) { showToast('JSON inválido.', 'error'); return; }
+                localStorage.setItem(STORAGE_CUSTOM_FB_KEY, JSON.stringify(parsed));
+                closeFirebaseConfigModal();
+                showToast('Configuração salva! Recarregando...', 'success');
+                setTimeout(() => window.location.reload(), 600);
+            } catch (e) { showToast('Cole um JSON válido do Firebase.', 'error'); }
+        }
+        function clearSavedFirebaseConfig() {
+            localStorage.removeItem(STORAGE_CUSTOM_FB_KEY);
+            showToast('Restaurado para o Firebase padrão do projeto.', 'info');
+        }
+        function copyShareableAppLink() {
+            const url = window.location.href.split('?')[0];
+            const ta = document.createElement('textarea');
+            ta.value = url;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showToast('Link copiado!', 'success'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
         function downloadStandaloneApp() {
             try {
-                let htmlSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-                const activeCfg = resolveFirebaseConfig();
-                if (activeCfg) {
-                    htmlSource = htmlSource.replace(
-                        /const EXTERNAL_FIREBASE_CONFIG = \{[\s\S]*?\};/,
-                        `const EXTERNAL_FIREBASE_CONFIG = ${JSON.stringify(activeCfg, null, 4)};`
-                    );
-                }
-                const activeSheetsUrl = getSheetsWebhookUrl();
-                if (activeSheetsUrl) {
-                    htmlSource = htmlSource.replace(
-                        /const DEFAULT_GOOGLE_SHEETS_URL = "[^"]*";/,
-                        `const DEFAULT_GOOGLE_SHEETS_URL = ${JSON.stringify(activeSheetsUrl)};`
-                    );
-                }
-                const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
+                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8;' });
                 const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = url;
-                link.download = 'index.html';
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
                 URL.revokeObjectURL(url);
-                showToast('Arquivo index.html baixado com as configurações embutidas!', 'success');
-            } catch (e) {
-                console.error('Erro ao baixar index.html:', e);
-                showToast('Erro ao gerar download do index.html.', 'error');
+                showToast('Arquivo index.html baixado pronto para o GitHub!', 'success');
+            } catch (e) { showToast('Erro ao gerar index.html.', 'error'); }
+        }
+        function forceCloudSyncNow() {
+            if (typeof window.__cloudForceSync === 'function') {
+                window.__cloudForceSync();
+            } else {
+                showToast('Nuvem ainda inicializando...', 'info');
             }
         }
 
-        function handleHeaderFieldChange() {
-            const state = draftState[currentType];
-            state.date = document.getElementById('input-date').value || getLocalDateISO();
-// ... existing code ... -->
+        // Modais e Toast
+        let pendingConfirmCallback = null;
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            pendingConfirmCallback = onConfirm;
+            document.getElementById('confirm-action-btn').onclick = () => {
+                if (pendingConfirmCallback) pendingConfirmCallback();
+                closeConfirmModal();
+            };
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden'); modal.classList.remove('flex');
+            pendingConfirmCallback = null;
+        }
+
+        let toastTimer = null;
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const card = document.getElementById('toast-card');
+            const iconWrapper = document.getElementById('toast-icon-wrapper');
+            const msg = document.getElementById('toast-message');
+            if (!toast || !card || !msg) return;
+
+            msg.textContent = message;
+            let iconName = 'check-circle';
+            let iconColor = 'text-emerald-400';
+            if (type === 'error') {
+                card.className = 'flex items-center justify-center sm:justify-start gap-3 px-4 py-3 rounded-xl shadow-xl border border-rose-700 bg-rose-900 text-white text-xs sm:text-sm font-semibold max-w-md mx-auto sm:mx-0';
+                iconName = 'alert-circle'; iconColor = 'text-rose-300';
+            } else if (type === 'info') {
+                card.className = 'flex items-center justify-center sm:justify-start gap-3 px-4 py-3 rounded-xl shadow-xl border border-slate-700 bg-slate-800 text-white text-xs sm:text-sm font-semibold max-w-md mx-auto sm:mx-0';
+                iconName = 'info'; iconColor = 'text-sky-400';
+            } else {
+                card.className = 'flex items-center justify-center sm:justify-start gap-3 px-4 py-3 rounded-xl shadow-xl border border-emerald-700 bg-slate-900 text-white text-xs sm:text-sm font-semibold max-w-md mx-auto sm:mx-0';
+            }
+            if (iconWrapper) iconWrapper.innerHTML = `<i data-lucide="${iconName}" class="w-5 h-5 ${iconColor}"></i>`;
+            if (window.lucide) lucide.createIcons();
+            toast.classList.remove('-translate-y-4', 'sm:translate-x-full', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('-translate-y-4', 'sm:translate-x-full', 'opacity-0');
+            }, 3500);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+
+        // INICIALIZAÇÃO IMEDIATA DA INTERFACE (GARANTE QUE AS PERGUNTAS APARECEM NA HORA)
+        function bootstrapAppUI() {
+            loadLocalBackup();
+            updateHistoryBadge();
+            selectChecklistType('abertura');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootstrapAppUI);
+        } else {
+            bootstrapAppUI();
+        }
+    </script>
+
+    <!-- =========================================================================
+         SCRIPT 2: CAMADA DE SINCRONIZAÇÃO FIREBASE (ISOLADA E RESILIENTE)
+         ========================================================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDocs, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        let fbApp = null;
+        let fbAuth = null;
+        let fbDb = null;
+        let fbUser = null;
+        let fbReady = false;
+        let unsubDrafts = null;
+        let unsubRecords = null;
+
+        async function purgeOldCloudRecords(list) {
+            const valid = [];
+            for (const rec of list) {
+                if (isWithin50Days(rec)) {
+                    valid.push(rec);
+                } else if (fbReady && fbUser && fbDb && (rec.docId || rec.id)) {
+                    try {
+                        await deleteDoc(doc(fbDb, 'artifacts', SHARED_UNIT_ID, 'public', 'data', 'checklists_viracopos_records', rec.docId || rec.id));
+                    } catch (e) {}
+                }
+            }
+            return valid;
+        }
+
+        async function syncLocalToCloud() {
+            if (!fbReady || !fbUser || !fbDb || savedRecords.length === 0) return;
+            try {
+                const colRef = collection(fbDb, 'artifacts', SHARED_UNIT_ID, 'public', 'data', 'checklists_viracopos_records');
+                const snap = await getDocs(colRef);
+                const cloudIds = new Set();
+                snap.forEach(d => cloudIds.add(d.id));
+
+                let count = 0;
+                for (const rec of savedRecords) {
+                    const key = rec.docId || rec.id;
+                    if (key && !cloudIds.has(key)) {
+                        await setDoc(doc(colRef, key), { ...rec, docId: key });
+                        count++;
+                    }
+                }
+                if (count > 0) showToast(`${count} registro(s) sincronizado(s) com a nuvem!`, 'success');
+            } catch (e) {
+                console.warn('Erro ao enviar registros locais:', e);
+            }
+        }
+
+        function attachListeners() {
+            if (!fbDb || !fbUser) return;
+            if (unsubDrafts) { try { unsubDrafts(); } catch (e) {} }
+            if (unsubRecords) { try { unsubRecords(); } catch (e) {} }
+
+            const draftsRef = collection(fbDb, 'artifacts', SHARED_UNIT_ID, 'public', 'data', 'checklists_viracopos_drafts');
+            unsubDrafts = onSnapshot(draftsRef, (snap) => {
+                fbReady = true;
+                setCloudStatus('connected', 'Firebase 50d');
+                snap.forEach(d => {
+                    if (draftState[d.id]) {
+                        const data = d.data();
+                        draftState[d.id] = {
+                            date: data.date || draftState[d.id].date || getLocalDateISO(),
+                            manager1: data.manager1 || '',
+                            manager2: data.manager2 || '',
+                            generalNotes: data.generalNotes || '',
+                            answers: data.answers || {},
+                            notes: data.notes || {},
+                            temps: data.temps || {}
+                        };
+                    }
+                });
+                saveLocalBackup();
+                syncFormHeaderFromDraft();
+                renderChecklistItems();
+                updateProgressUI();
+                if (window.lucide) lucide.createIcons();
+            }, (err) => {
+                fbReady = false;
+                setCloudStatus('local', 'Local (50d)');
+                if (err && err.code === 'permission-denied') {
+                    showToast('Firebase: libere as Regras do Firestore no painel.', 'error');
+                }
+            });
+
+            const recordsRef = collection(fbDb, 'artifacts', SHARED_UNIT_ID, 'public', 'data', 'checklists_viracopos_records');
+            unsubRecords = onSnapshot(recordsRef, async (snap) => {
+                const cloudList = [];
+                snap.forEach(d => cloudList.push({ docId: d.id, ...d.data() }));
+                const cloudIds = new Set(cloudList.map(r => r.docId || r.id));
+                const localOnly = savedRecords.filter(r => !cloudIds.has(r.docId || r.id));
+                const merged = [...cloudList, ...localOnly];
+                merged.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+                savedRecords = await purgeOldCloudRecords(merged);
+                saveLocalBackup();
+                updateHistoryBadge();
+                if (!document.getElementById('view-history').classList.contains('hidden')) {
+                    renderHistoryKPIs();
+                    renderHistoryList();
+                }
+            }, (err) => {
+                fbReady = false;
+                setCloudStatus('local', 'Local (50d)');
+            });
+        }
+
+        window.__cloudPushDraft = async (typeKey) => {
+            if (!fbReady || !fbUser || !fbDb) return;
+            try {
+                setCloudStatus('syncing');
+                await setDoc(doc(fbDb, 'artifacts', SHARED_UNIT_ID, 'public', 'data', 'checklists_viracopos_drafts', typeKey), {
+                    ...draftState[typeKey],
+                    updatedAt: new Date().toISOString(),
+                    updatedBy: fbUser.uid
+                });
+                setCloudStatus('connected', 'Firebase 50d');
+            } catch (e) {
+                setCloudStatus('local', 'Local (50d)');
+            }
+        };
+
+        window.__cloudSaveRecord = async (record) => {
+            if (!fbReady || !fbUser || !fbDb) return false;
+            try {
+                await setDoc(doc(fbDb, 'artifacts', SHARED_UNIT_ID, 'public', 'data', 'checklists_viracopos_records', record.id), {
+                    ...record,
+                    docId: record.id
+                });
+                return true;
+            } catch (e) {
+                return false;
+            }
+        };
+
+        window.__cloudDeleteRecord = async (docKey) => {
+            if (!fbReady || !fbUser || !fbDb || !docKey) return;
+            try {
+                await deleteDoc(doc(fbDb, 'artifacts', SHARED_UNIT_ID, 'public', 'data', 'checklists_viracopos_records', docKey));
+            } catch (e) {}
+        };
+
+        window.__cloudSyncPending = syncLocalToCloud;
+
+        window.__cloudForceSync = async () => {
+            setCloudStatus('syncing', 'Sincronizando...');
+            if (!fbDb || !fbUser) {
+                await connectFirebaseCloud();
+                return;
+            }
+            await window.__cloudPushDraft(currentType);
+            await syncLocalToCloud();
+            attachListeners();
+            showToast('Nuvem sincronizada!', 'success');
+        };
+
+        async function connectFirebaseCloud() {
+            const cfg = getActiveFirebaseConfig();
+            if (!cfg || !cfg.apiKey) {
+                setCloudStatus('local', 'Local (50d)');
+                return;
+            }
+            try {
+                setCloudStatus('connecting', 'Conectando...');
+                fbApp = fbApp || initializeApp(cfg);
+                fbAuth = fbAuth || getAuth(fbApp);
+                fbDb = fbDb || getFirestore(fbApp);
+
+                onAuthStateChanged(fbAuth, async (user) => {
+                    if (user) {
+                        fbUser = user;
+                        fbReady = true;
+                        setCloudStatus('connected', 'Firebase 50d');
+                        attachListeners();
+                        await syncLocalToCloud();
+                    }
+                });
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(fbAuth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(fbAuth);
+                }
+            } catch (err) {
+                setCloudStatus('local', 'Local (50d)');
+                if (err && err.code === 'auth/operation-not-allowed') {
+                    showToast('Ative o login "Anônimo" em Authentication no Firebase.', 'error');
+                }
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && fbReady && fbUser && fbDb) {
+                syncLocalToCloud();
+            }
+        });
+
+        connectFirebaseCloud();
+    </script>
+</body>
+</html>
