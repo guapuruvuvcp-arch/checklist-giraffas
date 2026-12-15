@@ -869,10 +869,16 @@ function doPost(e) {
         // =========================================================================
         // 2. CONFIGURAÇÃO FIREBASE + FALLBACK LOCAL (MULTI-DISPOSITIVO)
         // =========================================================================
-        // Caso você hospede este arquivo fora (GitHub Pages/Netlify) e queira
-        // sincronização em tempo real entre vários aparelhos, cole aqui a sua
-        // configuração do Firebase Console (Project Settings -> Web App) ou use o botão "Firebase" na tela:
-        const EXTERNAL_FIREBASE_CONFIG = null;
+        // Configuração oficial do projeto Firebase embutida automaticamente:
+        const EXTERNAL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCZuk1kQHBsGsaVE3axLCv_zYElMm-IILM",
+            authDomain: "checklist-gerencial-53811.firebaseapp.com",
+            projectId: "checklist-gerencial-53811",
+            storageBucket: "checklist-gerencial-53811.firebasestorage.app",
+            messagingSenderId: "948208828388",
+            appId: "1:948208828388:web:59136e9dd47b5c141091f1",
+            measurementId: "G-BQ3TT1TR65"
+        };
 
         const RETENTION_DAYS = 50;
         const LOCAL_FIREBASE_CFG_KEY = 'giraffas_viracopos_firebase_cfg_v1';
@@ -907,6 +913,11 @@ function doPost(e) {
         let currentUser = null;
         let isCloudReady = false;
         let hasPurgedExpired = false;
+        let currentType = 'abertura';
+        let currentItemFilter = 'all';
+
+        function createEmptyShiftDraft() {
+            return {
                 date: getLocalDateISO(),
                 manager1: '',
                 manager2: '',
